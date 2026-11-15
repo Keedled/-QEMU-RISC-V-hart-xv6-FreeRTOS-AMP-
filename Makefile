@@ -19,6 +19,7 @@ CFLAGS += -ffunction-sections -fdata-sections
 LDFLAGS := -nostdlib -static -no-pie
 LDFLAGS += -Wl,-T,linker.ld
 LDFLAGS += -Wl,--gc-sections,--build-id=none
+LDFLAGS += -lgcc
 
 INCLUDES := -I. -I$(KERNEL)/include -I$(PORT) -I$(EXT)
 
