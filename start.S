@@ -11,9 +11,10 @@ _start:
     csrw mie, zero  # csrw mie, zero 是 csrrw x0, mie, x0 的别名：把 mie（0x304，机器模式中断使能）整个写成 0，所有中断源（定时器/软件/外部）都不再能把中断挂起来。
     csrci mstatus, 8   # csrci mstatus, 8 是 csrrci x0, mstatus, 8 的别名：清除 mstatus 里第 3 位（1<<3 = 8），即全局中断使能位 MIE。csrci 只能操作 5 位立即数，正好够用。
 
-    # 当前工程只支持 hart 0。
-    csrr t0, mhartid  #  csrr t0, mhartid = csrrs t0, mhartid, x0，读取 0xF14 号 CSR：当前 hart 的编号。
-    bnez t0, park   #  bnez：号不为 0 的核直接跳到 park 死循环。
+    # # 只让 hart 1 进入 FreeRTOS，其他 hart 停在 park。
+    csrr t0, mhartid  #  csrr t0, mhartid = csrrs t0, mhartid, x0，读取 0xF14 号  CSR：当前 hart 的编号。
+    li t1,1           #  
+    bnez t0,t1,park   #  
 
     # 初始化全局指针，禁止把这条初始化指令松弛掉。
     .option push    

@@ -55,7 +55,16 @@ static void print_task(void *parameter)
 int main(void)
 {
     uart_init();
-    uart_puts("FreeRTOS: entered main\n");
+
+    unsigned long hart_id;
+    __asm__ volatile (
+        "csrr %0, mhartid"
+        : "=r"(hart_id)
+    );
+
+    uart_puts("FreeRTOS: entered main on hart ");
+    uart_put_uint(hart_id);
+    uart_puts("\n");
 
     /*
         将 M 模式异常入口交给 FreeRTOS 官方移植层。 
