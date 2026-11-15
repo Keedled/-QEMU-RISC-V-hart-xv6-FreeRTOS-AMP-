@@ -1,0 +1,146 @@
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 /tmp/ccvn7duS.o
+ .data          0x0000000000000000        0x0 /tmp/ccvn7duS.o
+ .bss           0x0000000000000000        0x0 /tmp/ccvn7duS.o
+ .text          0x0000000000000000        0x0 /tmp/cc6YSr4h.o
+ .data          0x0000000000000000        0x0 /tmp/cc6YSr4h.o
+ .bss           0x0000000000000000        0x0 /tmp/cc6YSr4h.o
+ .text.uart_put_uint
+                0x0000000000000000       0x5c /tmp/cc6YSr4h.o
+ .comment       0x0000000000000000       0x2e /tmp/cc6YSr4h.o
+ .eh_frame      0x0000000000000000       0x58 /tmp/cc6YSr4h.o
+ .text          0x0000000000000000        0x0 /tmp/ccAAZi4F.o
+ .data          0x0000000000000000        0x0 /tmp/ccAAZi4F.o
+ .bss           0x0000000000000000        0x0 /tmp/ccAAZi4F.o
+ .comment       0x0000000000000000       0x2e /tmp/ccAAZi4F.o
+ .eh_frame      0x0000000000000000       0x30 /tmp/ccAAZi4F.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x0000000088000000 0x0000000001000000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccvn7duS.o
+LOAD /tmp/cc6YSr4h.o
+LOAD /tmp/ccAAZi4F.o
+
+.text           0x0000000088000000       0xf0
+ *(.text.init)
+ .text.init     0x0000000088000000       0x58 /tmp/ccvn7duS.o
+                0x0000000088000000                _start
+ *(.text .text.*)
+ .text.uart_init
+                0x0000000088000058       0x2e /tmp/cc6YSr4h.o
+                0x0000000088000058                uart_init
+ .text.uart_puts
+                0x0000000088000086       0x44 /tmp/cc6YSr4h.o
+                0x0000000088000086                uart_puts
+ .text.startup.main
+                0x00000000880000ca       0x26 /tmp/ccAAZi4F.o
+                0x00000000880000ca                main
+
+.rodata         0x00000000880000f0       0x20
+ *(.rodata .rodata.*)
+ .rodata.main.str1.8
+                0x00000000880000f0       0x20 /tmp/ccAAZi4F.o
+ *(.srodata .srodata.*)
+
+.rela.dyn       0x0000000088000110        0x0
+ .rela.text.init
+                0x0000000088000110        0x0 /tmp/ccvn7duS.o
+
+.data           0x0000000088000110        0x0
+                0x0000000088000910                PROVIDE (__global_pointer$ = (. + 0x800))
+ *(.sdata .sdata.*)
+ *(.data .data.*)
+
+.bss            0x0000000088000110        0x0
+                0x0000000088000110                __bss_start = .
+ *(.sbss .sbss.*)
+ *(.bss .bss.*)
+ *(COMMON)
+                0x0000000088000110                . = ALIGN (0x10)
+                0x0000000088000110                __bss_end = .
+
+.stack          0x0000000088000110     0x4000
+                0x0000000088004110                . = (. + 0x4000)
+ *fill*         0x0000000088000110     0x4000 
+                0x0000000088004110                __stack_top = .
+
+/DISCARD/
+ *(.eh_frame*)
+ *(.comment)
+LOAD /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a
+OUTPUT(build/hello.elf elf64-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x57
+ .riscv.attributes
+                0x0000000000000000       0x55 /tmp/ccvn7duS.o
+ .riscv.attributes
+                0x0000000000000055       0x53 /tmp/cc6YSr4h.o
+ .riscv.attributes
+                0x00000000000000a8       0x57 /tmp/ccAAZi4F.o
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 /tmp/cc6YSr4h.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /tmp/ccAAZi4F.o
+
+.debug_line     0x0000000000000000      0x426
+ .debug_line    0x0000000000000000       0xaa /tmp/ccvn7duS.o
+ .debug_line    0x00000000000000aa      0x2d9 /tmp/cc6YSr4h.o
+ .debug_line    0x0000000000000383       0xa3 /tmp/ccAAZi4F.o
+
+.debug_line_str
+                0x0000000000000000       0x36
+ .debug_line_str
+                0x0000000000000000       0x36 /tmp/ccvn7duS.o
+                                         0x20 (size before relaxing)
+ .debug_line_str
+                0x0000000000000036       0x45 /tmp/cc6YSr4h.o
+ .debug_line_str
+                0x0000000000000036       0x4f /tmp/ccAAZi4F.o
+
+.debug_info     0x0000000000000000      0x231
+ .debug_info    0x0000000000000000       0x28 /tmp/ccvn7duS.o
+ .debug_info    0x0000000000000028      0x160 /tmp/cc6YSr4h.o
+ .debug_info    0x0000000000000188       0xa9 /tmp/ccAAZi4F.o
+
+.debug_abbrev   0x0000000000000000      0x1d7
+ .debug_abbrev  0x0000000000000000       0x14 /tmp/ccvn7duS.o
+ .debug_abbrev  0x0000000000000014      0x122 /tmp/cc6YSr4h.o
+ .debug_abbrev  0x0000000000000136       0xa1 /tmp/ccAAZi4F.o
+
+.debug_aranges  0x0000000000000000       0xb0
+ .debug_aranges
+                0x0000000000000000       0x30 /tmp/ccvn7duS.o
+ .debug_aranges
+                0x0000000000000030       0x50 /tmp/cc6YSr4h.o
+ .debug_aranges
+                0x0000000000000080       0x30 /tmp/ccAAZi4F.o
+
+.debug_str      0x0000000000000000      0x185
+ .debug_str     0x0000000000000000      0x185 /tmp/ccvn7duS.o
+                                         0x2c (size before relaxing)
+ .debug_str     0x0000000000000185      0x161 /tmp/cc6YSr4h.o
+ .debug_str     0x0000000000000185      0x129 /tmp/ccAAZi4F.o
+
+.debug_loclists
+                0x0000000000000000       0x76
+ .debug_loclists
+                0x0000000000000000       0x76 /tmp/cc6YSr4h.o
+
+.debug_rnglists
+                0x0000000000000000       0x65
+ .debug_rnglists
+                0x0000000000000000       0x4e /tmp/cc6YSr4h.o
+ .debug_rnglists
+                0x000000000000004e       0x17 /tmp/ccAAZi4F.o
