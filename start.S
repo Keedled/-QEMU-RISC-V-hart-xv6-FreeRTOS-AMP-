@@ -14,7 +14,7 @@ _start:
     # # 只让 hart 1 进入 FreeRTOS，其他 hart 停在 park。
     csrr t0, mhartid  #  csrr t0, mhartid = csrrs t0, mhartid, x0，读取 0xF14 号  CSR：当前 hart 的编号。
     li t1,1           #  
-    bnez t0,t1,park   #  
+    bne t0, t1, park  # 不是 hart 1 就进入 park
 
     # 初始化全局指针，禁止把这条初始化指令松弛掉。
     .option push    
