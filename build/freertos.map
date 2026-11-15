@@ -1,125 +1,137 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+                              /tmp/ccuJe1cV.o (__clzdi2)
+/usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
+                              /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o) (__clz_tab)
 
 Discarded input sections
 
- .text          0x0000000000000000        0x0 /tmp/ccAGcks9.o
- .data          0x0000000000000000        0x0 /tmp/ccAGcks9.o
- .bss           0x0000000000000000        0x0 /tmp/ccAGcks9.o
- .text          0x0000000000000000        0x0 /tmp/ccgCH0vj.o
- .data          0x0000000000000000        0x0 /tmp/ccgCH0vj.o
- .bss           0x0000000000000000        0x0 /tmp/ccgCH0vj.o
- .comment       0x0000000000000000       0x2e /tmp/ccgCH0vj.o
- .eh_frame      0x0000000000000000       0x58 /tmp/ccgCH0vj.o
- .text          0x0000000000000000        0x0 /tmp/ccAQhd7h.o
- .data          0x0000000000000000        0x0 /tmp/ccAQhd7h.o
- .bss           0x0000000000000000        0x0 /tmp/ccAQhd7h.o
- .comment       0x0000000000000000       0x2e /tmp/ccAQhd7h.o
- .eh_frame      0x0000000000000000       0x78 /tmp/ccAQhd7h.o
- .text          0x0000000000000000        0x0 /tmp/ccmldquw.o
- .data          0x0000000000000000        0x0 /tmp/ccmldquw.o
- .bss           0x0000000000000000        0x0 /tmp/ccmldquw.o
- .text.memcpy   0x0000000000000000       0x18 /tmp/ccmldquw.o
- .text.memcmp   0x0000000000000000       0x24 /tmp/ccmldquw.o
- .text.strlen   0x0000000000000000       0x1a /tmp/ccmldquw.o
- .comment       0x0000000000000000       0x2e /tmp/ccmldquw.o
- .eh_frame      0x0000000000000000       0x68 /tmp/ccmldquw.o
- .text          0x0000000000000000        0x0 /tmp/ccdXAzlz.o
- .data          0x0000000000000000        0x0 /tmp/ccdXAzlz.o
- .bss           0x0000000000000000        0x0 /tmp/ccdXAzlz.o
+ .text          0x0000000000000000        0x0 /tmp/ccezcA7M.o
+ .data          0x0000000000000000        0x0 /tmp/ccezcA7M.o
+ .bss           0x0000000000000000        0x0 /tmp/ccezcA7M.o
+ .text          0x0000000000000000        0x0 /tmp/cc9R5JXd.o
+ .data          0x0000000000000000        0x0 /tmp/cc9R5JXd.o
+ .bss           0x0000000000000000        0x0 /tmp/cc9R5JXd.o
+ .comment       0x0000000000000000       0x2e /tmp/cc9R5JXd.o
+ .eh_frame      0x0000000000000000       0x58 /tmp/cc9R5JXd.o
+ .text          0x0000000000000000        0x0 /tmp/cctbDpQS.o
+ .data          0x0000000000000000        0x0 /tmp/cctbDpQS.o
+ .bss           0x0000000000000000        0x0 /tmp/cctbDpQS.o
+ .comment       0x0000000000000000       0x2e /tmp/cctbDpQS.o
+ .eh_frame      0x0000000000000000       0x78 /tmp/cctbDpQS.o
+ .text          0x0000000000000000        0x0 /tmp/cc2kYl12.o
+ .data          0x0000000000000000        0x0 /tmp/cc2kYl12.o
+ .bss           0x0000000000000000        0x0 /tmp/cc2kYl12.o
+ .text.memcpy   0x0000000000000000       0x18 /tmp/cc2kYl12.o
+ .text.memcmp   0x0000000000000000       0x24 /tmp/cc2kYl12.o
+ .text.strlen   0x0000000000000000       0x1a /tmp/cc2kYl12.o
+ .comment       0x0000000000000000       0x2e /tmp/cc2kYl12.o
+ .eh_frame      0x0000000000000000       0x68 /tmp/cc2kYl12.o
+ .text          0x0000000000000000        0x0 /tmp/ccuJe1cV.o
+ .data          0x0000000000000000        0x0 /tmp/ccuJe1cV.o
+ .bss           0x0000000000000000        0x0 /tmp/ccuJe1cV.o
  .text.vTaskEndScheduler
-                0x0000000000000000       0x14 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x14 /tmp/ccuJe1cV.o
  .text.xTaskGetTickCountFromISR
-                0x0000000000000000        0xa /tmp/ccdXAzlz.o
+                0x0000000000000000        0xa /tmp/ccuJe1cV.o
  .text.uxTaskGetNumberOfTasks
-                0x0000000000000000        0xa /tmp/ccdXAzlz.o
+                0x0000000000000000        0xa /tmp/ccuJe1cV.o
  .text.pcTaskGetName
-                0x0000000000000000       0x38 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x38 /tmp/ccuJe1cV.o
  .text.xTaskCatchUpTicks
-                0x0000000000000000       0x66 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x66 /tmp/ccuJe1cV.o
  .text.vTaskPlaceOnEventList
-                0x0000000000000000       0x4e /tmp/ccdXAzlz.o
+                0x0000000000000000       0x4e /tmp/ccuJe1cV.o
  .text.vTaskPlaceOnUnorderedEventList
-                0x0000000000000000       0xa0 /tmp/ccdXAzlz.o
+                0x0000000000000000       0xa0 /tmp/ccuJe1cV.o
  .text.xTaskRemoveFromEventList
-                0x0000000000000000       0xf6 /tmp/ccdXAzlz.o
+                0x0000000000000000       0xf6 /tmp/ccuJe1cV.o
  .text.vTaskRemoveFromUnorderedEventList
-                0x0000000000000000      0x11e /tmp/ccdXAzlz.o
+                0x0000000000000000      0x11e /tmp/ccuJe1cV.o
  .text.vTaskSetTimeOutState
-                0x0000000000000000       0x54 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x54 /tmp/ccuJe1cV.o
  .text.vTaskInternalSetTimeOutState
-                0x0000000000000000       0x16 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x16 /tmp/ccuJe1cV.o
  .text.xTaskCheckForTimeOut
-                0x0000000000000000       0xae /tmp/ccdXAzlz.o
+                0x0000000000000000       0xae /tmp/ccuJe1cV.o
  .text.vTaskMissedYield
-                0x0000000000000000        0xc /tmp/ccdXAzlz.o
+                0x0000000000000000        0xc /tmp/ccuJe1cV.o
  .text.xTaskGetCurrentTaskHandle
-                0x0000000000000000        0xa /tmp/ccdXAzlz.o
+                0x0000000000000000        0xa /tmp/ccuJe1cV.o
  .text.xTaskGetCurrentTaskHandleForCore
-                0x0000000000000000       0x10 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x10 /tmp/ccuJe1cV.o
  .text.uxTaskResetEventItemValue
-                0x0000000000000000       0x1a /tmp/ccdXAzlz.o
+                0x0000000000000000       0x1a /tmp/ccuJe1cV.o
  .text.ulTaskGenericNotifyTake
-                0x0000000000000000      0x112 /tmp/ccdXAzlz.o
+                0x0000000000000000      0x112 /tmp/ccuJe1cV.o
  .text.xTaskGenericNotifyWait
-                0x0000000000000000      0x124 /tmp/ccdXAzlz.o
+                0x0000000000000000      0x124 /tmp/ccuJe1cV.o
  .text.xTaskGenericNotify
-                0x0000000000000000      0x1c4 /tmp/ccdXAzlz.o
+                0x0000000000000000      0x1c4 /tmp/ccuJe1cV.o
  .rodata.xTaskGenericNotify
-                0x0000000000000000       0x14 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x14 /tmp/ccuJe1cV.o
  .text.xTaskGenericNotifyFromISR
-                0x0000000000000000      0x1ea /tmp/ccdXAzlz.o
+                0x0000000000000000      0x1ea /tmp/ccuJe1cV.o
  .rodata.xTaskGenericNotifyFromISR
-                0x0000000000000000       0x14 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x14 /tmp/ccuJe1cV.o
  .text.vTaskGenericNotifyGiveFromISR
-                0x0000000000000000      0x144 /tmp/ccdXAzlz.o
+                0x0000000000000000      0x144 /tmp/ccuJe1cV.o
  .text.xTaskGenericNotifyStateClear
-                0x0000000000000000       0x64 /tmp/ccdXAzlz.o
+                0x0000000000000000       0x64 /tmp/ccuJe1cV.o
  .text.ulTaskGenericNotifyValueClear
-                0x0000000000000000       0x6a /tmp/ccdXAzlz.o
+                0x0000000000000000       0x6a /tmp/ccuJe1cV.o
  .text.vTaskResetState
-                0x0000000000000000       0x5a /tmp/ccdXAzlz.o
- .comment       0x0000000000000000       0x2e /tmp/ccdXAzlz.o
- .eh_frame      0x0000000000000000      0x598 /tmp/ccdXAzlz.o
- .text          0x0000000000000000        0x0 /tmp/ccV490yJ.o
- .data          0x0000000000000000        0x0 /tmp/ccV490yJ.o
- .bss           0x0000000000000000        0x0 /tmp/ccV490yJ.o
+                0x0000000000000000       0x5a /tmp/ccuJe1cV.o
+ .comment       0x0000000000000000       0x2e /tmp/ccuJe1cV.o
+ .eh_frame      0x0000000000000000      0x598 /tmp/ccuJe1cV.o
+ .text          0x0000000000000000        0x0 /tmp/ccLRxj3n.o
+ .data          0x0000000000000000        0x0 /tmp/ccLRxj3n.o
+ .bss           0x0000000000000000        0x0 /tmp/ccLRxj3n.o
  .text.vListInsertEnd
-                0x0000000000000000       0x16 /tmp/ccV490yJ.o
- .comment       0x0000000000000000       0x2e /tmp/ccV490yJ.o
- .eh_frame      0x0000000000000000       0x78 /tmp/ccV490yJ.o
- .text          0x0000000000000000        0x0 /tmp/ccMd3roQ.o
- .data          0x0000000000000000        0x0 /tmp/ccMd3roQ.o
- .bss           0x0000000000000000        0x0 /tmp/ccMd3roQ.o
+                0x0000000000000000       0x16 /tmp/ccLRxj3n.o
+ .comment       0x0000000000000000       0x2e /tmp/ccLRxj3n.o
+ .eh_frame      0x0000000000000000       0x78 /tmp/ccLRxj3n.o
+ .text          0x0000000000000000        0x0 /tmp/ccOPXG84.o
+ .data          0x0000000000000000        0x0 /tmp/ccOPXG84.o
+ .bss           0x0000000000000000        0x0 /tmp/ccOPXG84.o
  .text.vPortEndScheduler
-                0x0000000000000000        0x2 /tmp/ccMd3roQ.o
+                0x0000000000000000        0x2 /tmp/ccOPXG84.o
  .rodata.ullMachineTimerCompareRegisterBase
-                0x0000000000000000        0x4 /tmp/ccMd3roQ.o
- .comment       0x0000000000000000       0x2e /tmp/ccMd3roQ.o
- .eh_frame      0x0000000000000000       0x60 /tmp/ccMd3roQ.o
- .data          0x0000000000000000        0x0 /tmp/cccqO7lQ.o
- .bss           0x0000000000000000        0x0 /tmp/cccqO7lQ.o
+                0x0000000000000000        0x4 /tmp/ccOPXG84.o
+ .comment       0x0000000000000000       0x2e /tmp/ccOPXG84.o
+ .eh_frame      0x0000000000000000       0x60 /tmp/ccOPXG84.o
+ .data          0x0000000000000000        0x0 /tmp/ccyu6WZA.o
+ .bss           0x0000000000000000        0x0 /tmp/ccyu6WZA.o
  .text.freertos_risc_v_exception_handler
-                0x0000000000000000      0x14e /tmp/cccqO7lQ.o
+                0x0000000000000000      0x14e /tmp/ccyu6WZA.o
  .text.freertos_risc_v_interrupt_handler
-                0x0000000000000000       0xd8 /tmp/cccqO7lQ.o
+                0x0000000000000000       0xd8 /tmp/ccyu6WZA.o
  .text.freertos_risc_v_mtimer_interrupt_handler
-                0x0000000000000000      0x10a /tmp/cccqO7lQ.o
- .text          0x0000000000000000        0x0 /tmp/ccf5qhLi.o
- .data          0x0000000000000000        0x0 /tmp/ccf5qhLi.o
- .bss           0x0000000000000000        0x0 /tmp/ccf5qhLi.o
+                0x0000000000000000      0x10a /tmp/ccyu6WZA.o
+ .text          0x0000000000000000        0x0 /tmp/ccvm9shV.o
+ .data          0x0000000000000000        0x0 /tmp/ccvm9shV.o
+ .bss           0x0000000000000000        0x0 /tmp/ccvm9shV.o
  .text.xPortGetFreeHeapSize
-                0x0000000000000000        0xa /tmp/ccf5qhLi.o
+                0x0000000000000000        0xa /tmp/ccvm9shV.o
  .text.xPortGetMinimumEverFreeHeapSize
-                0x0000000000000000        0xa /tmp/ccf5qhLi.o
+                0x0000000000000000        0xa /tmp/ccvm9shV.o
  .text.vPortInitialiseBlocks
-                0x0000000000000000        0x2 /tmp/ccf5qhLi.o
+                0x0000000000000000        0x2 /tmp/ccvm9shV.o
  .text.pvPortCalloc
-                0x0000000000000000       0x52 /tmp/ccf5qhLi.o
+                0x0000000000000000       0x52 /tmp/ccvm9shV.o
  .text.vPortGetHeapStats
-                0x0000000000000000       0xb8 /tmp/ccf5qhLi.o
+                0x0000000000000000       0xb8 /tmp/ccvm9shV.o
  .text.vPortHeapResetState
-                0x0000000000000000       0x2a /tmp/ccf5qhLi.o
- .comment       0x0000000000000000       0x2e /tmp/ccf5qhLi.o
- .eh_frame      0x0000000000000000      0x1b0 /tmp/ccf5qhLi.o
+                0x0000000000000000       0x2a /tmp/ccvm9shV.o
+ .comment       0x0000000000000000       0x2e /tmp/ccvm9shV.o
+ .eh_frame      0x0000000000000000      0x1b0 /tmp/ccvm9shV.o
+ .data          0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+ .bss           0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+ .eh_frame      0x0000000000000000       0x48 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+ .text          0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
+ .data          0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
+ .bss           0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
 
 Memory Configuration
 
@@ -129,388 +141,409 @@ RAM              0x0000000080000000 0x0000000008000000 xrw
 
 Linker script and memory map
 
-LOAD /tmp/ccAGcks9.o
-LOAD /tmp/ccgCH0vj.o
-LOAD /tmp/ccAQhd7h.o
-LOAD /tmp/ccmldquw.o
-LOAD /tmp/ccdXAzlz.o
-LOAD /tmp/ccV490yJ.o
-LOAD /tmp/ccMd3roQ.o
-LOAD /tmp/cccqO7lQ.o
-LOAD /tmp/ccf5qhLi.o
+LOAD /tmp/ccezcA7M.o
+LOAD /tmp/cc9R5JXd.o
+LOAD /tmp/cctbDpQS.o
+LOAD /tmp/cc2kYl12.o
+LOAD /tmp/ccuJe1cV.o
+LOAD /tmp/ccLRxj3n.o
+LOAD /tmp/ccOPXG84.o
+LOAD /tmp/ccyu6WZA.o
+LOAD /tmp/ccvm9shV.o
 
-.text           0x0000000080000000     0x1456
+.text           0x0000000080000000     0x14b8
  *(.text.init)
- .text.init     0x0000000080000000       0x58 /tmp/ccAGcks9.o
+ .text.init     0x0000000080000000       0x58 /tmp/ccezcA7M.o
                 0x0000000080000000                _start
  *(.text .text.*)
  .text.uart_init
-                0x0000000080000058       0x2e /tmp/ccgCH0vj.o
+                0x0000000080000058       0x2e /tmp/cc9R5JXd.o
                 0x0000000080000058                uart_init
  .text.uart_puts
-                0x0000000080000086       0x44 /tmp/ccgCH0vj.o
+                0x0000000080000086       0x44 /tmp/cc9R5JXd.o
                 0x0000000080000086                uart_puts
  .text.uart_put_uint
-                0x00000000800000ca       0x5c /tmp/ccgCH0vj.o
+                0x00000000800000ca       0x5c /tmp/cc9R5JXd.o
                 0x00000000800000ca                uart_put_uint
  .text.print_task
-                0x0000000080000126       0xb2 /tmp/ccAQhd7h.o
+                0x0000000080000126       0xb2 /tmp/cctbDpQS.o
  .text.app_assert_failed
-                0x00000000800001d8       0x5e /tmp/ccAQhd7h.o
+                0x00000000800001d8       0x5e /tmp/cctbDpQS.o
                 0x00000000800001d8                app_assert_failed
  .text.startup.main
-                0x0000000080000236       0xda /tmp/ccAQhd7h.o
+                0x0000000080000236       0xda /tmp/cctbDpQS.o
                 0x0000000080000236                main
- .text.memset   0x0000000080000310       0x18 /tmp/ccmldquw.o
+ .text.memset   0x0000000080000310       0x18 /tmp/cc2kYl12.o
                 0x0000000080000310                memset
  .text.prvIdleTask
-                0x0000000080000328       0x18 /tmp/ccdXAzlz.o
+                0x0000000080000328       0x18 /tmp/ccuJe1cV.o
  .text.prvAddCurrentTaskToDelayedList.isra.0
-                0x0000000080000340       0xae /tmp/ccdXAzlz.o
+                0x0000000080000340       0xae /tmp/ccuJe1cV.o
  .text.xTaskIncrementTick.part.0
-                0x00000000800003ee      0x1c2 /tmp/ccdXAzlz.o
+                0x00000000800003ee      0x1c2 /tmp/ccuJe1cV.o
  .text.xTaskCreate
-                0x00000000800005b0      0x28e /tmp/ccdXAzlz.o
+                0x00000000800005b0      0x28e /tmp/ccuJe1cV.o
                 0x00000000800005b0                xTaskCreate
  .text.vTaskStartScheduler
-                0x000000008000083e       0xa8 /tmp/ccdXAzlz.o
+                0x000000008000083e       0xa8 /tmp/ccuJe1cV.o
                 0x000000008000083e                vTaskStartScheduler
  .text.vTaskSuspendAll
-                0x00000000800008e6       0x10 /tmp/ccdXAzlz.o
+                0x00000000800008e6       0x10 /tmp/ccuJe1cV.o
                 0x00000000800008e6                vTaskSuspendAll
  .text.xTaskResumeAll
-                0x00000000800008f6      0x1d4 /tmp/ccdXAzlz.o
+                0x00000000800008f6      0x1d4 /tmp/ccuJe1cV.o
                 0x00000000800008f6                xTaskResumeAll
  .text.vTaskDelay
-                0x0000000080000aca       0x72 /tmp/ccdXAzlz.o
+                0x0000000080000aca       0x72 /tmp/ccuJe1cV.o
                 0x0000000080000aca                vTaskDelay
  .text.xTaskGetTickCount
-                0x0000000080000b3c        0xa /tmp/ccdXAzlz.o
+                0x0000000080000b3c        0xa /tmp/ccuJe1cV.o
                 0x0000000080000b3c                xTaskGetTickCount
  .text.xTaskIncrementTick
-                0x0000000080000b46       0x24 /tmp/ccdXAzlz.o
+                0x0000000080000b46       0x24 /tmp/ccuJe1cV.o
                 0x0000000080000b46                xTaskIncrementTick
  .text.vTaskSwitchContext
-                0x0000000080000b6a       0xaa /tmp/ccdXAzlz.o
+                0x0000000080000b6a       0xaa /tmp/ccuJe1cV.o
                 0x0000000080000b6a                vTaskSwitchContext
  .text.vListInitialise
-                0x0000000080000c14       0x14 /tmp/ccV490yJ.o
+                0x0000000080000c14       0x14 /tmp/ccLRxj3n.o
                 0x0000000080000c14                vListInitialise
  .text.vListInitialiseItem
-                0x0000000080000c28        0x6 /tmp/ccV490yJ.o
+                0x0000000080000c28        0x6 /tmp/ccLRxj3n.o
                 0x0000000080000c28                vListInitialiseItem
  .text.vListInsert
-                0x0000000080000c2e       0x2e /tmp/ccV490yJ.o
+                0x0000000080000c2e       0x2e /tmp/ccLRxj3n.o
                 0x0000000080000c2e                vListInsert
  .text.uxListRemove
-                0x0000000080000c5c       0x2e /tmp/ccV490yJ.o
+                0x0000000080000c5c       0x2e /tmp/ccLRxj3n.o
                 0x0000000080000c5c                uxListRemove
  .text.vPortSetupTimerInterrupt
-                0x0000000080000c8a       0x68 /tmp/ccMd3roQ.o
+                0x0000000080000c8a       0x68 /tmp/ccOPXG84.o
                 0x0000000080000c8a                vPortSetupTimerInterrupt
  .text.xPortStartScheduler
-                0x0000000080000cf2       0x3c /tmp/ccMd3roQ.o
+                0x0000000080000cf2       0x3c /tmp/ccOPXG84.o
                 0x0000000080000cf2                xPortStartScheduler
- .text          0x0000000080000d2e       0xc4 /tmp/cccqO7lQ.o
+ .text          0x0000000080000d2e       0xc4 /tmp/ccyu6WZA.o
                 0x0000000080000d2e                pxPortInitialiseStack
                 0x0000000080000d78                xPortStartFirstTask
                 0x0000000080000dd6                freertos_risc_v_application_exception_handler
                 0x0000000080000de4                freertos_risc_v_application_interrupt_handler
  *fill*         0x0000000080000df2        0xe 
  .text.freertos_risc_v_trap_handler
-                0x0000000080000e00      0x200 /tmp/cccqO7lQ.o
+                0x0000000080000e00      0x200 /tmp/ccyu6WZA.o
                 0x0000000080000e00                freertos_risc_v_trap_handler
  .text.pvPortMalloc
-                0x0000000080001000      0x2cc /tmp/ccf5qhLi.o
+                0x0000000080001000      0x2cc /tmp/ccvm9shV.o
                 0x0000000080001000                pvPortMalloc
  .text.vPortFree
-                0x00000000800012cc      0x18a /tmp/ccf5qhLi.o
+                0x00000000800012cc      0x18a /tmp/ccvm9shV.o
                 0x00000000800012cc                vPortFree
+ .text          0x0000000080001456       0x62 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+                0x0000000080001456                __clzdi2
 
-.rodata         0x0000000080001460      0x120
+.rodata         0x00000000800014c0      0x220
  *(.rodata .rodata.*)
  .rodata.print_task.str1.8
-                0x0000000080001460       0xe2 /tmp/ccAQhd7h.o
+                0x00000000800014c0       0xe2 /tmp/cctbDpQS.o
                                          0x1a (size before relaxing)
  .rodata.app_assert_failed.str1.8
-                0x0000000080001542       0x12 /tmp/ccAQhd7h.o
+                0x00000000800015a2       0x12 /tmp/cctbDpQS.o
  .rodata.main.str1.8
-                0x0000000080001542       0x4e /tmp/ccAQhd7h.o
+                0x00000000800015a2       0x4e /tmp/cctbDpQS.o
  .rodata.str1.8
-                0x0000000080001542        0xa /tmp/ccAQhd7h.o
- *fill*         0x0000000080001542        0x6 
+                0x00000000800015a2        0xa /tmp/cctbDpQS.o
+ *fill*         0x00000000800015a2        0x6 
  .rodata.args_b
-                0x0000000080001548       0x10 /tmp/ccAQhd7h.o
+                0x00000000800015a8       0x10 /tmp/cctbDpQS.o
  .rodata.args_a
-                0x0000000080001558       0x10 /tmp/ccAQhd7h.o
+                0x00000000800015b8       0x10 /tmp/cctbDpQS.o
  .rodata.xTaskIncrementTick.part.0.str1.8
-                0x0000000080001568       0x18 /tmp/ccdXAzlz.o
+                0x00000000800015c8       0x18 /tmp/ccuJe1cV.o
  .rodata.uxTopUsedPriority
-                0x0000000080001568        0x8 /tmp/ccdXAzlz.o
+                0x00000000800015c8        0x8 /tmp/ccuJe1cV.o
  .rodata.uxTimerIncrementsForOneTick
-                0x0000000080001570        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001570                uxTimerIncrementsForOneTick
+                0x00000000800015d0        0x8 /tmp/ccOPXG84.o
+                0x00000000800015d0                uxTimerIncrementsForOneTick
  .rodata.xISRStackTop
-                0x0000000080001578        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001578                xISRStackTop
+                0x00000000800015d8        0x8 /tmp/ccOPXG84.o
+                0x00000000800015d8                xISRStackTop
  .rodata.pvPortMalloc.str1.8
-                0x0000000080001580       0x2a /tmp/ccf5qhLi.o
+                0x00000000800015e0       0x2a /tmp/ccvm9shV.o
+ .rodata        0x00000000800015e0      0x100 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
+                0x00000000800015e0                __clz_tab
  *(.srodata .srodata.*)
 
-.rela.dyn       0x0000000080001580        0x0
+.rela.dyn       0x00000000800016e0        0x0
  .rela.text.init
-                0x0000000080001580        0x0 /tmp/ccAGcks9.o
+                0x00000000800016e0        0x0 /tmp/ccezcA7M.o
+ .rela.got      0x00000000800016e0        0x0 /tmp/ccezcA7M.o
 
-.data           0x0000000080001580       0x18
-                0x0000000080001d80                PROVIDE (__global_pointer$ = (. + 0x800))
+.data           0x00000000800016e0       0x18
+                0x0000000080001ee0                PROVIDE (__global_pointer$ = (. + 0x800))
  *(.sdata .sdata.*)
  *(.data .data.*)
  .data.pxCriticalNesting
-                0x0000000080001580        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001580                pxCriticalNesting
+                0x00000000800016e0        0x8 /tmp/ccOPXG84.o
+                0x00000000800016e0                pxCriticalNesting
  .data.xCriticalNesting
-                0x0000000080001588        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001588                xCriticalNesting
+                0x00000000800016e8        0x8 /tmp/ccOPXG84.o
+                0x00000000800016e8                xCriticalNesting
  .data.pullNextTime
-                0x0000000080001590        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001590                pullNextTime
+                0x00000000800016f0        0x8 /tmp/ccOPXG84.o
+                0x00000000800016f0                pullNextTime
 
-.bss            0x00000000800015a0    0x11210
-                0x00000000800015a0                __bss_start = .
+.got            0x00000000800016f8       0x10
+ .got           0x00000000800016f8       0x10 /tmp/ccezcA7M.o
+                0x00000000800016f8                _GLOBAL_OFFSET_TABLE_
+
+.got.plt        0x0000000080001708       0x10
+ .got.plt       0x0000000080001708       0x10 /tmp/ccezcA7M.o
+
+.bss            0x0000000080001720    0x11210
+                0x0000000080001720                __bss_start = .
  *(.sbss .sbss.*)
  *(.bss .bss.*)
  .bss.uxSchedulerSuspended
-                0x00000000800015a0        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001720        0x8 /tmp/ccuJe1cV.o
  .bss.xIdleTaskHandles
-                0x00000000800015a8        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001728        0x8 /tmp/ccuJe1cV.o
  .bss.xNextTaskUnblockTime
-                0x00000000800015b0        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001730        0x8 /tmp/ccuJe1cV.o
  .bss.uxTaskNumber
-                0x00000000800015b8        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001738        0x8 /tmp/ccuJe1cV.o
  .bss.xNumOfOverflows
-                0x00000000800015c0        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001740        0x8 /tmp/ccuJe1cV.o
  .bss.xYieldPendings
-                0x00000000800015c8        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001748        0x8 /tmp/ccuJe1cV.o
  .bss.xPendedTicks
-                0x00000000800015d0        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001750        0x8 /tmp/ccuJe1cV.o
  .bss.xSchedulerRunning
-                0x00000000800015d8        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001758        0x8 /tmp/ccuJe1cV.o
  .bss.uxTopReadyPriority
-                0x00000000800015e0        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001760        0x8 /tmp/ccuJe1cV.o
  .bss.xTickCount
-                0x00000000800015e8        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001768        0x8 /tmp/ccuJe1cV.o
  .bss.uxCurrentNumberOfTasks
-                0x00000000800015f0        0x8 /tmp/ccdXAzlz.o
+                0x0000000080001770        0x8 /tmp/ccuJe1cV.o
  .bss.xPendingReadyList
-                0x00000000800015f8       0x28 /tmp/ccdXAzlz.o
+                0x0000000080001778       0x28 /tmp/ccuJe1cV.o
  .bss.pxOverflowDelayedTaskList
-                0x0000000080001620        0x8 /tmp/ccdXAzlz.o
+                0x00000000800017a0        0x8 /tmp/ccuJe1cV.o
  .bss.pxDelayedTaskList
-                0x0000000080001628        0x8 /tmp/ccdXAzlz.o
+                0x00000000800017a8        0x8 /tmp/ccuJe1cV.o
  .bss.xDelayedTaskList2
-                0x0000000080001630       0x28 /tmp/ccdXAzlz.o
+                0x00000000800017b0       0x28 /tmp/ccuJe1cV.o
  .bss.xDelayedTaskList1
-                0x0000000080001658       0x28 /tmp/ccdXAzlz.o
+                0x00000000800017d8       0x28 /tmp/ccuJe1cV.o
  .bss.pxReadyTasksLists
-                0x0000000080001680       0xc8 /tmp/ccdXAzlz.o
+                0x0000000080001800       0xc8 /tmp/ccuJe1cV.o
  .bss.pxCurrentTCB
-                0x0000000080001748        0x8 /tmp/ccdXAzlz.o
-                0x0000000080001748                pxCurrentTCB
+                0x00000000800018c8        0x8 /tmp/ccuJe1cV.o
+                0x00000000800018c8                pxCurrentTCB
  .bss.xTaskReturnAddress
-                0x0000000080001750        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001750                xTaskReturnAddress
+                0x00000000800018d0        0x8 /tmp/ccOPXG84.o
+                0x00000000800018d0                xTaskReturnAddress
  .bss.pullMachineTimerCompareRegister
-                0x0000000080001758        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001758                pullMachineTimerCompareRegister
+                0x00000000800018d8        0x8 /tmp/ccOPXG84.o
+                0x00000000800018d8                pullMachineTimerCompareRegister
  .bss.ullNextTime
-                0x0000000080001760        0x8 /tmp/ccMd3roQ.o
-                0x0000000080001760                ullNextTime
- *fill*         0x0000000080001768        0x8 
+                0x00000000800018e0        0x8 /tmp/ccOPXG84.o
+                0x00000000800018e0                ullNextTime
+ *fill*         0x00000000800018e8        0x8 
  .bss.xISRStack
-                0x0000000080001770     0x1000 /tmp/ccMd3roQ.o
+                0x00000000800018f0     0x1000 /tmp/ccOPXG84.o
  .bss.xNumberOfSuccessfulFrees
-                0x0000000080002770        0x8 /tmp/ccf5qhLi.o
+                0x00000000800028f0        0x8 /tmp/ccvm9shV.o
  .bss.xNumberOfSuccessfulAllocations
-                0x0000000080002778        0x8 /tmp/ccf5qhLi.o
+                0x00000000800028f8        0x8 /tmp/ccvm9shV.o
  .bss.xMinimumEverFreeBytesRemaining
-                0x0000000080002780        0x8 /tmp/ccf5qhLi.o
+                0x0000000080002900        0x8 /tmp/ccvm9shV.o
  .bss.xFreeBytesRemaining
-                0x0000000080002788        0x8 /tmp/ccf5qhLi.o
- .bss.pxEnd     0x0000000080002790        0x8 /tmp/ccf5qhLi.o
- .bss.xStart    0x0000000080002798       0x10 /tmp/ccf5qhLi.o
- .bss.ucHeap    0x00000000800027a8    0x10000 /tmp/ccf5qhLi.o
+                0x0000000080002908        0x8 /tmp/ccvm9shV.o
+ .bss.pxEnd     0x0000000080002910        0x8 /tmp/ccvm9shV.o
+ .bss.xStart    0x0000000080002918       0x10 /tmp/ccvm9shV.o
+ .bss.ucHeap    0x0000000080002928    0x10000 /tmp/ccvm9shV.o
  *(COMMON)
-                0x00000000800127b0                . = ALIGN (0x10)
- *fill*         0x00000000800127a8        0x8 
-                0x00000000800127b0                __bss_end = .
+                0x0000000080012930                . = ALIGN (0x10)
+ *fill*         0x0000000080012928        0x8 
+                0x0000000080012930                __bss_end = .
 
-.stack          0x00000000800127b0     0x4000
-                0x00000000800167b0                . = (. + 0x4000)
- *fill*         0x00000000800127b0     0x4000 
-                0x00000000800167b0                __stack_top = .
+.stack          0x0000000080012930     0x4000
+                0x0000000080016930                . = (. + 0x4000)
+ *fill*         0x0000000080012930     0x4000 
+                0x0000000080016930                __stack_top = .
 
 /DISCARD/
  *(.eh_frame*)
  *(.comment)
+LOAD /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a
 OUTPUT(build/freertos.elf elf64-littleriscv)
 
 .riscv.attributes
                 0x0000000000000000       0x57
  .riscv.attributes
-                0x0000000000000000       0x55 /tmp/ccAGcks9.o
+                0x0000000000000000       0x55 /tmp/ccezcA7M.o
  .riscv.attributes
-                0x0000000000000055       0x53 /tmp/ccgCH0vj.o
+                0x0000000000000055       0x53 /tmp/cc9R5JXd.o
  .riscv.attributes
-                0x00000000000000a8       0x57 /tmp/ccAQhd7h.o
+                0x00000000000000a8       0x57 /tmp/cctbDpQS.o
  .riscv.attributes
-                0x00000000000000ff       0x53 /tmp/ccmldquw.o
+                0x00000000000000ff       0x53 /tmp/cc2kYl12.o
  .riscv.attributes
-                0x0000000000000152       0x57 /tmp/ccdXAzlz.o
+                0x0000000000000152       0x57 /tmp/ccuJe1cV.o
  .riscv.attributes
-                0x00000000000001a9       0x53 /tmp/ccV490yJ.o
+                0x00000000000001a9       0x53 /tmp/ccLRxj3n.o
  .riscv.attributes
-                0x00000000000001fc       0x57 /tmp/ccMd3roQ.o
+                0x00000000000001fc       0x57 /tmp/ccOPXG84.o
  .riscv.attributes
-                0x0000000000000253       0x55 /tmp/cccqO7lQ.o
+                0x0000000000000253       0x55 /tmp/ccyu6WZA.o
  .riscv.attributes
-                0x00000000000002a8       0x57 /tmp/ccf5qhLi.o
+                0x00000000000002a8       0x57 /tmp/ccvm9shV.o
+ .riscv.attributes
+                0x00000000000002ff       0x53 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+ .riscv.attributes
+                0x0000000000000352       0x53 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
 
 .note.GNU-stack
                 0x0000000000000000        0x0
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccgCH0vj.o
+                0x0000000000000000        0x0 /tmp/cc9R5JXd.o
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccAQhd7h.o
+                0x0000000000000000        0x0 /tmp/cctbDpQS.o
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccmldquw.o
+                0x0000000000000000        0x0 /tmp/cc2kYl12.o
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccdXAzlz.o
+                0x0000000000000000        0x0 /tmp/ccuJe1cV.o
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccV490yJ.o
+                0x0000000000000000        0x0 /tmp/ccLRxj3n.o
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccMd3roQ.o
+                0x0000000000000000        0x0 /tmp/ccOPXG84.o
  .note.GNU-stack
-                0x0000000000000000        0x0 /tmp/ccf5qhLi.o
+                0x0000000000000000        0x0 /tmp/ccvm9shV.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clzsi2.o)
+ .note.GNU-stack
+                0x0000000000000000        0x0 /usr/lib/gcc-cross/riscv64-linux-gnu/13/libgcc.a(_clz.o)
 
 .debug_line     0x0000000000000000     0x5b9b
- .debug_line    0x0000000000000000       0xaa /tmp/ccAGcks9.o
- .debug_line    0x00000000000000aa      0x2d9 /tmp/ccgCH0vj.o
- .debug_line    0x0000000000000383      0x2c5 /tmp/ccAQhd7h.o
- .debug_line    0x0000000000000648      0x235 /tmp/ccmldquw.o
- .debug_line    0x000000000000087d     0x3a62 /tmp/ccdXAzlz.o
- .debug_line    0x00000000000042df      0x4ac /tmp/ccV490yJ.o
- .debug_line    0x000000000000478b      0x29a /tmp/ccMd3roQ.o
- .debug_line    0x0000000000004a25      0x331 /tmp/cccqO7lQ.o
- .debug_line    0x0000000000004d56      0xe45 /tmp/ccf5qhLi.o
+ .debug_line    0x0000000000000000       0xaa /tmp/ccezcA7M.o
+ .debug_line    0x00000000000000aa      0x2d9 /tmp/cc9R5JXd.o
+ .debug_line    0x0000000000000383      0x2c5 /tmp/cctbDpQS.o
+ .debug_line    0x0000000000000648      0x235 /tmp/cc2kYl12.o
+ .debug_line    0x000000000000087d     0x3a62 /tmp/ccuJe1cV.o
+ .debug_line    0x00000000000042df      0x4ac /tmp/ccLRxj3n.o
+ .debug_line    0x000000000000478b      0x29a /tmp/ccOPXG84.o
+ .debug_line    0x0000000000004a25      0x331 /tmp/ccyu6WZA.o
+ .debug_line    0x0000000000004d56      0xe45 /tmp/ccvm9shV.o
 
 .debug_line_str
                 0x0000000000000000      0x21a
  .debug_line_str
-                0x0000000000000000      0x21a /tmp/ccAGcks9.o
+                0x0000000000000000      0x21a /tmp/ccezcA7M.o
                                          0x20 (size before relaxing)
  .debug_line_str
-                0x000000000000021a       0x45 /tmp/ccgCH0vj.o
+                0x000000000000021a       0x45 /tmp/cc9R5JXd.o
  .debug_line_str
-                0x000000000000021a       0xec /tmp/ccAQhd7h.o
+                0x000000000000021a       0xec /tmp/cctbDpQS.o
  .debug_line_str
-                0x000000000000021a       0x84 /tmp/ccmldquw.o
+                0x000000000000021a       0x84 /tmp/cc2kYl12.o
  .debug_line_str
-                0x000000000000021a      0x185 /tmp/ccdXAzlz.o
+                0x000000000000021a      0x185 /tmp/ccuJe1cV.o
  .debug_line_str
-                0x000000000000021a       0xf1 /tmp/ccV490yJ.o
+                0x000000000000021a       0xf1 /tmp/ccLRxj3n.o
  .debug_line_str
-                0x000000000000021a      0x121 /tmp/ccMd3roQ.o
+                0x000000000000021a      0x121 /tmp/ccOPXG84.o
  .debug_line_str
-                0x000000000000021a       0x46 /tmp/cccqO7lQ.o
+                0x000000000000021a       0x46 /tmp/ccyu6WZA.o
  .debug_line_str
-                0x000000000000021a      0x198 /tmp/ccf5qhLi.o
+                0x000000000000021a      0x198 /tmp/ccvm9shV.o
 
 .debug_info     0x0000000000000000     0x37c5
- .debug_info    0x0000000000000000       0x28 /tmp/ccAGcks9.o
- .debug_info    0x0000000000000028      0x160 /tmp/ccgCH0vj.o
- .debug_info    0x0000000000000188      0x558 /tmp/ccAQhd7h.o
- .debug_info    0x00000000000006e0      0x1db /tmp/ccmldquw.o
- .debug_info    0x00000000000008bb     0x2129 /tmp/ccdXAzlz.o
- .debug_info    0x00000000000029e4      0x2c1 /tmp/ccV490yJ.o
- .debug_info    0x0000000000002ca5      0x344 /tmp/ccMd3roQ.o
- .debug_info    0x0000000000002fe9       0x23 /tmp/cccqO7lQ.o
- .debug_info    0x000000000000300c      0x7b9 /tmp/ccf5qhLi.o
+ .debug_info    0x0000000000000000       0x28 /tmp/ccezcA7M.o
+ .debug_info    0x0000000000000028      0x160 /tmp/cc9R5JXd.o
+ .debug_info    0x0000000000000188      0x558 /tmp/cctbDpQS.o
+ .debug_info    0x00000000000006e0      0x1db /tmp/cc2kYl12.o
+ .debug_info    0x00000000000008bb     0x2129 /tmp/ccuJe1cV.o
+ .debug_info    0x00000000000029e4      0x2c1 /tmp/ccLRxj3n.o
+ .debug_info    0x0000000000002ca5      0x344 /tmp/ccOPXG84.o
+ .debug_info    0x0000000000002fe9       0x23 /tmp/ccyu6WZA.o
+ .debug_info    0x000000000000300c      0x7b9 /tmp/ccvm9shV.o
 
 .debug_abbrev   0x0000000000000000      0xe65
- .debug_abbrev  0x0000000000000000       0x14 /tmp/ccAGcks9.o
- .debug_abbrev  0x0000000000000014      0x122 /tmp/ccgCH0vj.o
- .debug_abbrev  0x0000000000000136      0x1ca /tmp/ccAQhd7h.o
- .debug_abbrev  0x0000000000000300       0xea /tmp/ccmldquw.o
- .debug_abbrev  0x00000000000003ea      0x4a6 /tmp/ccdXAzlz.o
- .debug_abbrev  0x0000000000000890      0x10e /tmp/ccV490yJ.o
- .debug_abbrev  0x000000000000099e      0x1c3 /tmp/ccMd3roQ.o
- .debug_abbrev  0x0000000000000b61       0x12 /tmp/cccqO7lQ.o
- .debug_abbrev  0x0000000000000b73      0x2f2 /tmp/ccf5qhLi.o
+ .debug_abbrev  0x0000000000000000       0x14 /tmp/ccezcA7M.o
+ .debug_abbrev  0x0000000000000014      0x122 /tmp/cc9R5JXd.o
+ .debug_abbrev  0x0000000000000136      0x1ca /tmp/cctbDpQS.o
+ .debug_abbrev  0x0000000000000300       0xea /tmp/cc2kYl12.o
+ .debug_abbrev  0x00000000000003ea      0x4a6 /tmp/ccuJe1cV.o
+ .debug_abbrev  0x0000000000000890      0x10e /tmp/ccLRxj3n.o
+ .debug_abbrev  0x000000000000099e      0x1c3 /tmp/ccOPXG84.o
+ .debug_abbrev  0x0000000000000b61       0x12 /tmp/ccyu6WZA.o
+ .debug_abbrev  0x0000000000000b73      0x2f2 /tmp/ccvm9shV.o
 
 .debug_aranges  0x0000000000000000      0x550
  .debug_aranges
-                0x0000000000000000       0x30 /tmp/ccAGcks9.o
+                0x0000000000000000       0x30 /tmp/ccezcA7M.o
  .debug_aranges
-                0x0000000000000030       0x50 /tmp/ccgCH0vj.o
+                0x0000000000000030       0x50 /tmp/cc9R5JXd.o
  .debug_aranges
-                0x0000000000000080       0x50 /tmp/ccAQhd7h.o
+                0x0000000000000080       0x50 /tmp/cctbDpQS.o
  .debug_aranges
-                0x00000000000000d0       0x60 /tmp/ccmldquw.o
+                0x00000000000000d0       0x60 /tmp/cc2kYl12.o
  .debug_aranges
-                0x0000000000000130      0x250 /tmp/ccdXAzlz.o
+                0x0000000000000130      0x250 /tmp/ccuJe1cV.o
  .debug_aranges
-                0x0000000000000380       0x70 /tmp/ccV490yJ.o
+                0x0000000000000380       0x70 /tmp/ccLRxj3n.o
  .debug_aranges
-                0x00000000000003f0       0x50 /tmp/ccMd3roQ.o
+                0x00000000000003f0       0x50 /tmp/ccOPXG84.o
  .debug_aranges
-                0x0000000000000440       0x70 /tmp/cccqO7lQ.o
+                0x0000000000000440       0x70 /tmp/ccyu6WZA.o
  .debug_aranges
-                0x00000000000004b0       0xa0 /tmp/ccf5qhLi.o
+                0x00000000000004b0       0xa0 /tmp/ccvm9shV.o
 
 .debug_str      0x0000000000000000     0x1188
- .debug_str     0x0000000000000000     0x1188 /tmp/ccAGcks9.o
+ .debug_str     0x0000000000000000     0x1188 /tmp/ccezcA7M.o
                                          0x2c (size before relaxing)
- .debug_str     0x0000000000001188      0x161 /tmp/ccgCH0vj.o
- .debug_str     0x0000000000001188      0x2fb /tmp/ccAQhd7h.o
- .debug_str     0x0000000000001188      0x17c /tmp/ccmldquw.o
- .debug_str     0x0000000000001188      0xce9 /tmp/ccdXAzlz.o
- .debug_str     0x0000000000001188      0x2e8 /tmp/ccV490yJ.o
- .debug_str     0x0000000000001188      0x346 /tmp/ccMd3roQ.o
- .debug_str     0x0000000000001188       0x52 /tmp/cccqO7lQ.o
- .debug_str     0x0000000000001188      0x533 /tmp/ccf5qhLi.o
+ .debug_str     0x0000000000001188      0x161 /tmp/cc9R5JXd.o
+ .debug_str     0x0000000000001188      0x2fb /tmp/cctbDpQS.o
+ .debug_str     0x0000000000001188      0x17c /tmp/cc2kYl12.o
+ .debug_str     0x0000000000001188      0xce9 /tmp/ccuJe1cV.o
+ .debug_str     0x0000000000001188      0x2e8 /tmp/ccLRxj3n.o
+ .debug_str     0x0000000000001188      0x346 /tmp/ccOPXG84.o
+ .debug_str     0x0000000000001188       0x52 /tmp/ccyu6WZA.o
+ .debug_str     0x0000000000001188      0x533 /tmp/ccvm9shV.o
 
 .debug_loclists
                 0x0000000000000000     0x1a81
  .debug_loclists
-                0x0000000000000000       0x76 /tmp/ccgCH0vj.o
+                0x0000000000000000       0x76 /tmp/cc9R5JXd.o
  .debug_loclists
-                0x0000000000000076       0xa3 /tmp/ccAQhd7h.o
+                0x0000000000000076       0xa3 /tmp/cctbDpQS.o
  .debug_loclists
-                0x0000000000000119      0x15e /tmp/ccmldquw.o
+                0x0000000000000119      0x15e /tmp/cc2kYl12.o
  .debug_loclists
-                0x0000000000000277     0x1365 /tmp/ccdXAzlz.o
+                0x0000000000000277     0x1365 /tmp/ccuJe1cV.o
  .debug_loclists
-                0x00000000000015dc       0x49 /tmp/ccV490yJ.o
+                0x00000000000015dc       0x49 /tmp/ccLRxj3n.o
  .debug_loclists
-                0x0000000000001625       0x4e /tmp/ccMd3roQ.o
+                0x0000000000001625       0x4e /tmp/ccOPXG84.o
  .debug_loclists
-                0x0000000000001673      0x40e /tmp/ccf5qhLi.o
+                0x0000000000001673      0x40e /tmp/ccvm9shV.o
 
 .debug_rnglists
                 0x0000000000000000      0x708
  .debug_rnglists
-                0x0000000000000000       0x4e /tmp/ccgCH0vj.o
+                0x0000000000000000       0x4e /tmp/cc9R5JXd.o
  .debug_rnglists
-                0x000000000000004e       0x2d /tmp/ccAQhd7h.o
+                0x000000000000004e       0x2d /tmp/cctbDpQS.o
  .debug_rnglists
-                0x000000000000007b       0x35 /tmp/ccmldquw.o
+                0x000000000000007b       0x35 /tmp/cc2kYl12.o
  .debug_rnglists
-                0x00000000000000b0      0x512 /tmp/ccdXAzlz.o
+                0x00000000000000b0      0x512 /tmp/ccuJe1cV.o
  .debug_rnglists
-                0x00000000000005c2       0x3f /tmp/ccV490yJ.o
+                0x00000000000005c2       0x3f /tmp/ccLRxj3n.o
  .debug_rnglists
-                0x0000000000000601       0x3e /tmp/ccMd3roQ.o
+                0x0000000000000601       0x3e /tmp/ccOPXG84.o
  .debug_rnglists
-                0x000000000000063f       0x44 /tmp/cccqO7lQ.o
+                0x000000000000063f       0x44 /tmp/ccyu6WZA.o
  .debug_rnglists
-                0x0000000000000683       0x85 /tmp/ccf5qhLi.o
+                0x0000000000000683       0x85 /tmp/ccvm9shV.o
