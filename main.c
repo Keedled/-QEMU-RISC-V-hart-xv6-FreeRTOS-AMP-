@@ -37,6 +37,14 @@ static void amp_poll(void)
     unsigned int a = msg->a;
     unsigned int b = msg->b;
 
+    /* 临时测试：每次启动仅对第一个 123 + 456 请求延迟处理。 */
+    static int delay_injected = 0;
+
+    if (!delay_injected && a == 123U && b == 456U) {
+        delay_injected = 1;
+        vTaskDelay(pdMS_TO_TICKS(10000));
+    }
+
     unsigned long hart_id;
     __asm__ volatile (
         "csrr %0, mhartid"
