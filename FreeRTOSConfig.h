@@ -1,6 +1,8 @@
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
 
+#define configUSE_TASK_NOTIFICATIONS  1
+
 #define configUSE_PREEMPTION                    1
 #define configUSE_TIME_SLICING                   1
 #define configNUMBER_OF_CORES                   1
@@ -35,7 +37,7 @@
 #define configISR_STACK_SIZE_WORDS              512
 
 #define INCLUDE_vTaskDelay                      1
-#define INCLUDE_vTaskSuspend                    0
+#define INCLUDE_vTaskSuspend                    1
 #define INCLUDE_vTaskDelete                     0
 #define INCLUDE_vTaskPrioritySet                0
 #define INCLUDE_uxTaskPriorityGet               0

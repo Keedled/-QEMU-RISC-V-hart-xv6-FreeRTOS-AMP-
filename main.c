@@ -2,6 +2,8 @@
 #include "task.h"
 #include "../xv6/amp_shared.h"
 
+static TaskHandle_t amp_task_handle = NULL;
+
 extern void freertos_risc_v_trap_handler(void);
 
 /*
@@ -19,18 +21,32 @@ void freertos_risc_v_application_interrupt_handler(
 
     ipi_debug[1] = cause;
 
-    /* RV64：最高位为 1 表示中断，原因编号 3 为机器软件中断。 */
     if (cause == ((1UL << 63) | 3UL)) {
-        /* 先确认并清除中断源，避免反复进入。 */
+        /* 先清除硬件中断源。 */
         *(volatile unsigned int *)AMP_MSIP_HART1 = 0U;
-
         __asm__ volatile ("fence iorw, iorw" ::: "memory");
 
         ipi_debug[0]++;
+
+        configASSERT(amp_task_handle != NULL);
+
+        BaseType_t higher_priority_task_woken = pdFALSE;
+
+        /* 中断上下文必须使用 FromISR 版本。 */
+        vTaskNotifyGiveFromISR(
+            amp_task_handle,
+            &higher_priority_task_woken
+        );
+
+        /*
+         * 如果唤醒了更高优先级任务，
+         * 请求在退出中断时运行它。
+         */
+        portYIELD_FROM_ISR(higher_priority_task_woken);
         return;
     }
 
-    /* 暂不支持的中断：记录原因并停住，便于调试。 */
+    /* 未支持的中断：保留原因，停住以便调试。 */
     for (;;)
         __asm__ volatile ("wfi");
 }
@@ -93,20 +109,30 @@ static void task_a(void *parameter)
 {
     (void)parameter;
 
+    configASSERT(amp_task_handle != NULL);
+
     /*
-     * 此时调度器已经运行。
-     * 设置 mie 的 MSIE 位，允许机器软件中断。
+     * 任务和句柄均已就绪，再开启机器软件中断。
+     * 不要在这里清除 MSIP，以免丢掉启动期间到达的请求。
      */
     __asm__ volatile ("csrsi mie, 8" ::: "memory");
 
     for (;;) {
-        rtos_status[1]++;
+        uint32_t notifications =
+            ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-        amp_poll();
+        if (notifications != 0) {
+            /*
+             * 这个计数现在表示消费通知后执行处理的次数，
+             * 不再是每 500 ms 增长的心跳。
+             */
+            rtos_status[1]++;
 
-        vTaskDelay(pdMS_TO_TICKS(500));
+            amp_poll();
+        }
     }
 }
+
 static void task_b(void *parameter)
 {
     (void)parameter;
@@ -136,7 +162,16 @@ int main(void)
 
     BaseType_t result;
 
-    result = xTaskCreate(task_a, "taskA", 512, NULL, 1, NULL);
+    result = xTaskCreate(
+        task_a,
+        "amp",
+        512,
+        NULL,
+        2,
+        &amp_task_handle
+    );
+    configASSERT(result == pdPASS);
+
     configASSERT(result == pdPASS);
 
     result = xTaskCreate(task_b, "taskB", 512, NULL, 1, NULL);
