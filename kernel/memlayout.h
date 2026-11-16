@@ -65,3 +65,8 @@
 //   TRAPFRAME (p->trapframe, used by the trampoline)
 //   TRAMPOLINE (the same page as in the kernel)
 #define TRAPFRAME (TRAMPOLINE - PGSIZE)
+
+
+//XV6 和 FreeRTOS 共享地址
+#define SHMEM_BASE  0x89000000UL
+#define SHMEM_SIZE  (1024UL * 1024)

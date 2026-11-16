@@ -5,6 +5,7 @@
 #include "riscv.h"
 #include "defs.h"
 #include "fs.h"
+#include "../amp_shared.h"
 
 /*
  * the kernel's page table.
@@ -38,6 +39,13 @@ kvmmake(void)
 
   // map kernel data and the physical RAM we'll make use of.
   kvmmap(kpgtbl, (uint64)etext, (uint64)etext, PHYSTOP-(uint64)etext, PTE_R | PTE_W);
+
+  // 新增：映射与 FreeRTOS 通信的共享内存。
+  kvmmap(kpgtbl,
+         SHMEM_BASE,          // XV6 内核使用的虚拟地址
+         SHMEM_BASE,          // 对应的物理地址
+         SHMEM_SIZE,          // 映射长度：1 MiB
+         PTE_R | PTE_W);      // 可读、可写
 
   // map the trampoline for trap entry/exit to
   // the highest virtual address in the kernel.
