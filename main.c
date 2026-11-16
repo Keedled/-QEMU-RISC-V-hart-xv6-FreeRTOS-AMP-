@@ -1,75 +1,58 @@
 #include "FreeRTOS.h"
 #include "task.h"
-#include "uart.h"
 
 extern void freertos_risc_v_trap_handler(void);
 
-struct task_args {
-    const char *name;
-    unsigned int period_ms;
-};
-
-static const struct task_args args_a = {"A", 500};
-static const struct task_args args_b = {"B", 1000};
+/*
+ * 调试状态：
+ * [0]：运行 FreeRTOS 的 hart ID
+ * [1]：任务 A 的计数
+ * [2]：任务 B 的计数
+ * [3]：断言失败的代码行号，正常情况下为 0
+ */
+volatile unsigned long rtos_status[4];
 
 void app_assert_failed(const char *file, int line)
 {
-    __asm__ volatile ("csrci mstatus, 8");
+    (void)file;
 
-    uart_puts("ASSERT: ");
-    uart_puts(file);
-    uart_puts(":");
-    uart_put_uint((unsigned long)line);
-    uart_puts("\n");
+    __asm__ volatile ("csrci mstatus, 8" ::: "memory");
+    rtos_status[3] = (unsigned long)line;
 
     for (;;)
         __asm__ volatile ("wfi");
 }
 
-static void print_task(void *parameter)
+static void task_a(void *parameter)
 {
-    const struct task_args *args = parameter;
-    unsigned long count = 0;
+    (void)parameter;
 
     for (;;) {
-        /*
-         * 为这个简单演示保护一整行输出。
-         * 临界区内只做短输出，不调用延时函数。
-         */
-        taskENTER_CRITICAL();
+        rtos_status[1]++;
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
 
-        uart_puts("Task ");
-        uart_puts(args->name);
-        uart_puts(" count=");
-        uart_put_uint(++count);
-        uart_puts(" tick=");
-        uart_put_uint((unsigned long)xTaskGetTickCount());
-        uart_puts("\n");
+static void task_b(void *parameter)
+{
+    (void)parameter;
 
-        taskEXIT_CRITICAL();
-
-        vTaskDelay(pdMS_TO_TICKS(args->period_ms));
+    for (;;) {
+        rtos_status[2]++;
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
 
 int main(void)
 {
-    uart_init();
-
     unsigned long hart_id;
+
     __asm__ volatile (
         "csrr %0, mhartid"
         : "=r"(hart_id)
     );
+    rtos_status[0] = hart_id;
 
-    uart_puts("FreeRTOS: entered main on hart ");
-    uart_put_uint(hart_id);
-    uart_puts("\n");
-
-    /*
-        将 M 模式异常入口交给 FreeRTOS 官方移植层。 
-        之前是Start.S中的park
-    */
     __asm__ volatile (
         "csrw mtvec, %0"
         :
@@ -79,22 +62,14 @@ int main(void)
 
     BaseType_t result;
 
-    result = xTaskCreate(
-        print_task, "taskA", 512,
-        (void *)&args_a, 1, NULL
-    );
+    result = xTaskCreate(task_a, "taskA", 512, NULL, 1, NULL);
     configASSERT(result == pdPASS);
 
-    result = xTaskCreate(
-        print_task, "taskB", 512,
-        (void *)&args_b, 1, NULL
-    );
+    result = xTaskCreate(task_b, "taskB", 512, NULL, 1, NULL);
     configASSERT(result == pdPASS);
 
-    uart_puts("FreeRTOS: starting scheduler\n");
     vTaskStartScheduler();
 
-    /* 调度器正常启动后不会回到这里。 */
     app_assert_failed(__FILE__, __LINE__);
     return 0;
 }
