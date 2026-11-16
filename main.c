@@ -1,5 +1,6 @@
 #include "FreeRTOS.h"
 #include "task.h"
+#include "../xv6/amp_shared.h"
 
 extern void freertos_risc_v_trap_handler(void);
 
@@ -23,12 +24,41 @@ void app_assert_failed(const char *file, int line)
         __asm__ volatile ("wfi");
 }
 
+static void amp_poll(void)
+{
+    struct amp_message *msg = AMP_MESSAGE;
+
+    unsigned int state =
+        __atomic_load_n(&msg->state, __ATOMIC_ACQUIRE);
+
+    if (state != AMP_REQUEST)
+        return;
+
+    unsigned int a = msg->a;
+    unsigned int b = msg->b;
+
+    unsigned long hart_id;
+    __asm__ volatile (
+        "csrr %0, mhartid"
+        : "=r"(hart_id)
+    );
+
+    msg->result = a + b;
+    msg->worker_hart = (unsigned int)hart_id;
+
+    /* 所有响应数据写完后，才发布 RESPONSE 状态。 */
+    __atomic_store_n(&msg->state, AMP_RESPONSE, __ATOMIC_RELEASE);
+}
+
 static void task_a(void *parameter)
 {
     (void)parameter;
 
     for (;;) {
         rtos_status[1]++;
+
+        amp_poll();
+
         vTaskDelay(pdMS_TO_TICKS(500));
     }
 }
