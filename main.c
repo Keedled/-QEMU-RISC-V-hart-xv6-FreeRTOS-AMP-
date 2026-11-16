@@ -6,6 +6,37 @@ extern void freertos_risc_v_trap_handler(void);
 
 /*
  * 调试状态：
+ * [0]：收到的软件中断次数
+ * [1]：最近一次中断的 mcause
+ */
+volatile unsigned long ipi_debug[2];
+
+void freertos_risc_v_application_interrupt_handler(
+    unsigned long cause,
+    unsigned long epc)
+{
+    (void)epc;
+
+    ipi_debug[1] = cause;
+
+    /* RV64：最高位为 1 表示中断，原因编号 3 为机器软件中断。 */
+    if (cause == ((1UL << 63) | 3UL)) {
+        /* 先确认并清除中断源，避免反复进入。 */
+        *(volatile unsigned int *)AMP_MSIP_HART1 = 0U;
+
+        __asm__ volatile ("fence iorw, iorw" ::: "memory");
+
+        ipi_debug[0]++;
+        return;
+    }
+
+    /* 暂不支持的中断：记录原因并停住，便于调试。 */
+    for (;;)
+        __asm__ volatile ("wfi");
+}
+
+/*
+ * 调试状态：
  * [0]：运行 FreeRTOS 的 hart ID
  * [1]：任务 A 的计数
  * [2]：任务 B 的计数
@@ -62,6 +93,12 @@ static void task_a(void *parameter)
 {
     (void)parameter;
 
+    /*
+     * 此时调度器已经运行。
+     * 设置 mie 的 MSIE 位，允许机器软件中断。
+     */
+    __asm__ volatile ("csrsi mie, 8" ::: "memory");
+
     for (;;) {
         rtos_status[1]++;
 
@@ -70,7 +107,6 @@ static void task_a(void *parameter)
         vTaskDelay(pdMS_TO_TICKS(500));
     }
 }
-
 static void task_b(void *parameter)
 {
     (void)parameter;
