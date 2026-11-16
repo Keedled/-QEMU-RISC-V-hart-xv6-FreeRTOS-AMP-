@@ -95,3 +95,14 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+uint64
+sys_amp_add(void)
+{
+    int a, b;
+
+    if(argint(0, &a) < 0 || argint(1, &b) < 0)
+        return -1;
+
+    return amp_add(a, b);
+}

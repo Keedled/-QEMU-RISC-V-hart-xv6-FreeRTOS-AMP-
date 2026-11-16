@@ -7,26 +7,6 @@
 
 volatile static int started = 0;
 
-// For RTOS and xv6
-static void
-amp_send_test(void)
-{
-    struct amp_message *msg = AMP_MESSAGE;
-
-    __atomic_store_n(&msg->state, AMP_IDLE, __ATOMIC_RELAXED);
-
-    msg->sequence = 1;
-    msg->a = 10;
-    msg->b = 20;
-    msg->result = 0;
-    msg->worker_hart = 0;
-
-    /* 所有请求参数写完后，才发布 REQUEST 状态。 */
-    __atomic_store_n(&msg->state, AMP_REQUEST, __ATOMIC_RELEASE);
-
-    printf("AMP: request sent: 10 + 20\n");
-}
-
 // start() jumps here in supervisor mode on all CPUs.
 void
 main()
@@ -52,9 +32,12 @@ main()
     iinit();         // inode table
     fileinit();      // file table
     virtio_disk_init(); // emulated hard disk
-    userinit();      // first user process
 
-    amp_send_test(); //RTOS and xv6 shared
+    virtio_disk_init();
+  
+    ampinit();       // for amp 
+
+    userinit();      // first user process
 
     __sync_synchronize(); //这是 GCC 提供的内存屏障。作用是：
                           //  保证在它之前的内存写操作完成，并且对其他 CPU 可见。

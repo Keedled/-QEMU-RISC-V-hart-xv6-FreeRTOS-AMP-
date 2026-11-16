@@ -30,7 +30,8 @@ OBJS = \
   $K/sysfile.o \
   $K/kernelvec.o \
   $K/plic.o \
-  $K/virtio_disk.o
+  $K/virtio_disk.o\
+  $K/amp.o \
 
 OBJS_KCSAN = \
   $K/start.o \
@@ -198,7 +199,7 @@ UPROGS=\
 	$U/_primes\
 	$U/_find\
 	$U/_xargs\
-
+	$U/_amp\
 
 
 ifeq ($(LAB),$(filter $(LAB), pgtbl lock))
