@@ -79,6 +79,14 @@ amp_add(int a, int b)
     /* 最后发布请求，保证参数先于状态对另一端可见。 */
     __atomic_store_n(&msg->state,
                      AMP_REQUEST, __ATOMIC_RELEASE);
+    
+    /*
+    * 确保共享内存请求先发布，
+    * 然后再向设备寄存器写入通知。
+    */
+    __asm__ volatile ("fence iorw, iorw" ::: "memory");
+
+    *(volatile unsigned int *)AMP_MSIP_HART1 = 1U;
 
     for(;;){
         state = __atomic_load_n(&msg->state, __ATOMIC_ACQUIRE);

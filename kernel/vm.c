@@ -47,6 +47,13 @@ kvmmake(void)
          SHMEM_SIZE,          // 映射长度：1 MiB
          PTE_R | PTE_W);      // 可读、可写
 
+  /* 映射包含 hart 0、hart 1 MSIP 的寄存器页。 */
+  kvmmap(kpgtbl,
+        AMP_MSIP_BASE,
+        AMP_MSIP_BASE,
+        PGSIZE,
+        PTE_R | PTE_W);
+
   // map the trampoline for trap entry/exit to
   // the highest virtual address in the kernel.
   kvmmap(kpgtbl, TRAMPOLINE, (uint64)trampoline, PGSIZE, PTE_R | PTE_X);

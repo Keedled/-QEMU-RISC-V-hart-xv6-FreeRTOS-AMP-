@@ -1,6 +1,9 @@
 #ifndef AMP_SHARED_H
 #define AMP_SHARED_H
 
+#define AMP_MSIP_BASE  0x02000000UL
+#define AMP_MSIP_HART1 (AMP_MSIP_BASE + 4UL)
+
 #define AMP_SHARED_BASE 0x89000000UL
 
 #define AMP_IDLE        0U      // 槽里没有待处理的请求,RTOS侧从不写 IDLE，把它改回 IDLE（消费/确认）始终由 XV6 做。
