@@ -32,8 +32,6 @@ main()
     iinit();         // inode table
     fileinit();      // file table
     virtio_disk_init(); // emulated hard disk
-
-    virtio_disk_init();
   
     ampinit();       // for amp 
 
