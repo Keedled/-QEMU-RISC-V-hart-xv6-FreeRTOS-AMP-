@@ -200,6 +200,7 @@ UPROGS=\
 	$U/_find\
 	$U/_xargs\
 	$U/_amp\
+	$U/_amptest\
 
 
 ifeq ($(LAB),$(filter $(LAB), pgtbl lock))

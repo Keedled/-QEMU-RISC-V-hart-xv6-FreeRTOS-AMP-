@@ -226,7 +226,9 @@ void            virtio_disk_intr(void); //中断处理函数。
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
 
-
 // amp.c
 void ampinit(void);
 int amp_add(int, int);
+void amp_response_intr(void);
+void amp_timeout_tick(void);
+

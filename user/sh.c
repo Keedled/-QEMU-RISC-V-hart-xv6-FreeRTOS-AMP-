@@ -76,8 +76,14 @@ runcmd(struct cmd *cmd)
     ecmd = (struct execcmd*)cmd;
     if(ecmd->argv[0] == 0)
       exit(1);
+
     exec(ecmd->argv[0], ecmd->argv);
-    fprintf(2, "exec %s failed\n", ecmd->argv[0]);
+    fprintf(2, "exec [%s] failed, path bytes:",
+            ecmd->argv[0]);
+    for(int i = 0; ecmd->argv[0][i] != '\0' && i < 64; i++){
+      fprintf(2, " %x", (unsigned char)ecmd->argv[0][i]);
+    }
+    fprintf(2, "\n");
     break;
 
   case REDIR:

@@ -9,6 +9,13 @@
 struct spinlock tickslock;
 uint ticks;
 
+/* start.c 中定义，由 M 模式入口递增。 */
+extern volatile uint64 m_irq_count[NCPU][2];
+
+/* S 模式已经处理到的计数，仅由本 hart 的 S 模式更新。 */
+static uint64 timer_seen[NCPU];
+static uint64 response_seen[NCPU];
+
 extern char trampoline[], uservec[], userret[];
 
 // in kernelvec.S, calls kerneltrap().
@@ -165,6 +172,10 @@ clockintr()
   acquire(&tickslock);
   ticks++;
   wakeup(&ticks);
+
+  /* 只在 AMP 请求到期时唤醒，不在每个 tick 轮询响应。 */
+  amp_timeout_tick();
+
   release(&tickslock);
 }
 
@@ -201,18 +212,39 @@ devintr()
 
     return 1;
   } else if(scause == 0x8000000000000001L){
-    // software interrupt from a machine-mode timer interrupt,
-    // forwarded by timervec in kernelvec.S.
+    int id = cpuid();
 
-    if(cpuid() == 0){
-      clockintr();
+    /*
+     * 先清 SSIP，再读取计数。
+     * 之后若 M 模式收到新事件，会重新设置 SSIP。
+     * 不要在本分支结束时再清一次。
+     */
+    asm volatile("csrci sip, 2" ::: "memory");
+
+    uint64 timer_now =
+        __atomic_load_n(&m_irq_count[id][0], __ATOMIC_ACQUIRE);
+
+    uint64 response_now =
+        __atomic_load_n(&m_irq_count[id][1], __ATOMIC_ACQUIRE);
+
+    int had_timer = timer_now != timer_seen[id];
+
+    /* 补处理已记录、尚未被 S 模式处理的时钟事件。 */
+    while(timer_seen[id] != timer_now){
+      timer_seen[id]++;
+      if(id == 0)
+        clockintr();
     }
-    
-    // acknowledge the software interrupt by clearing
-    // the SSIP bit in sip.
-    w_sip(r_sip() & ~2);
 
-    return 2;
+    if(response_seen[id] != response_now){
+      response_seen[id] = response_now;
+
+      if(id == 0)
+        amp_response_intr();
+    }
+
+    /* 只有真正处理了时钟事件，才返回“定时器中断”。 */
+    return had_timer ? 2 : 1;
   } else {
     return 0;
   }
