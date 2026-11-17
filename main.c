@@ -83,15 +83,7 @@ static void amp_poll(void)
 
     unsigned int a = msg->a;
     unsigned int b = msg->b;
-
-    /* 临时测试：每次启动仅对第一个 123 + 456 请求延迟处理。 */
-    static int delay_injected = 0;
-
-    if (!delay_injected && a == 123U && b == 456U) {
-        delay_injected = 1;
-        vTaskDelay(pdMS_TO_TICKS(10000));
-    }
-
+    
     unsigned long hart_id;
     __asm__ volatile (
         "csrr %0, mhartid"
@@ -103,6 +95,11 @@ static void amp_poll(void)
 
     /* 所有响应数据写完后，才发布 RESPONSE 状态。 */
     __atomic_store_n(&msg->state, AMP_RESPONSE, __ATOMIC_RELEASE);
+
+    /* 先发布响应，再通知 hart 0。 */
+    __asm__ volatile ("fence iorw, iorw" ::: "memory");
+
+    *(volatile unsigned int *)AMP_MSIP_HART0 = 1U;
 }
 
 static void task_a(void *parameter)
