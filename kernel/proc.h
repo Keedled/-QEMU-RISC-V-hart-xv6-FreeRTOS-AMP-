@@ -111,4 +111,7 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files  进程打开的文件表，大小为 NOFILE（通常是 16）。每个元素是一个 struct file *，文件描述符 fd 就是这个数组的索引。fd = 0/1/2 通常对应 stdin/stdout/stderr。
   struct inode *cwd;           // Current directory 指向进程当前工作目录的 inode。chdir() 修改它，路径解析时如果路径是相对路径就从 cwd 开始查找。
   char name[16];               // Process name (debugging) 进程名，最多 15 个字符（加 \0）。
+
+  int priority;
+  
 };

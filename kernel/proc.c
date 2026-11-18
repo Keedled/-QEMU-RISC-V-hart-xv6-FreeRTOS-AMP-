@@ -8,6 +8,19 @@
 
 struct cpu cpus[NCPU];
 
+enum { NPRIO = 4 };  // 0 最高，3 最低
+
+struct ready_fifo {
+  struct proc *slot[NPROC];
+  int head, tail, count;
+};
+
+static struct {
+  struct spinlock lock;
+  unsigned int mask;
+  struct ready_fifo q[NPRIO];
+} ready;
+
 struct proc proc[NPROC];
 
 struct proc *initproc;
@@ -17,7 +30,7 @@ struct spinlock pid_lock;
 
 extern void forkret(void);
 static void freeproc(struct proc *p);
-
+static void make_runnable(struct proc *p);
 extern char trampoline[]; // trampoline.S
 
 // helps ensure that wakeups of wait()ing
@@ -50,6 +63,9 @@ procinit(void)
   
   initlock(&pid_lock, "nextpid");
   initlock(&wait_lock, "wait_lock");
+
+  initlock(&ready.lock, "ready");
+
   for(p = proc; p < &proc[NPROC]; p++) {
       initlock(&p->lock, "proc");
       p->kstack = KSTACK((int) (p - proc));
@@ -118,7 +134,9 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+
   p->state = USED;
+  p->priority = 2;
 
   // Allocate a trapframe page.
   if((p->trapframe = (struct trapframe *)kalloc()) == 0){
@@ -244,10 +262,32 @@ userinit(void)
   safestrcpy(p->name, "initcode", sizeof(p->name));
   p->cwd = namei("/");
 
-  p->state = RUNNABLE;
+  make_runnable(p);
 
   release(&p->lock);
 }
+static void
+make_runnable(struct proc *p)
+{
+  if(!holding(&p->lock) || p->state == RUNNABLE)
+    panic("make_runnable");
+
+  int prio = p->priority;
+  if(prio < 0 || prio >= NPRIO)
+    panic("ready priority");
+
+  acquire(&ready.lock);
+  struct ready_fifo *q = &ready.q[prio];
+  if(q->count == NPROC)
+    panic("ready full");
+  p->state = RUNNABLE;
+  q->slot[q->tail] = p;
+  q->tail = (q->tail + 1) % NPROC;
+  q->count++;
+  ready.mask |= 1U << prio;
+  release(&ready.lock);
+}
+
 
 // Grow or shrink user memory by n bytes.
 // Return 0 on success, -1 on failure.
@@ -314,7 +354,7 @@ fork(void)
   release(&wait_lock);
 
   acquire(&np->lock);
-  np->state = RUNNABLE;
+  make_runnable(np);
   release(&np->lock);
 
   return pid;
@@ -436,35 +476,47 @@ wait(uint64 addr)
 //  - swtch to start running that process.
 //  - eventually that process transfers control
 //    via swtch back to the scheduler.
+
 void
 scheduler(void)
 {
-  struct proc *p;
   struct cpu *c = mycpu();
-  
+
   c->proc = 0;
   for(;;){
-    // Avoid deadlock by ensuring that devices can interrupt.
     intr_on();
 
-    for(p = proc; p < &proc[NPROC]; p++) {
-      acquire(&p->lock);
-      if(p->state == RUNNABLE) {
-        // Switch to chosen process.  It is the process's job
-        // to release its lock and then reacquire it
-        // before jumping back to us.
-        p->state = RUNNING;
-        c->proc = p;
-        swtch(&c->context, &p->context);
-
-        // Process is done running for now.
-        // It should have changed its p->state before coming back.
-        c->proc = 0;
-      }
-      release(&p->lock);
+    acquire(&ready.lock);
+    if(ready.mask == 0){
+      release(&ready.lock);
+      continue;
     }
+
+    // 优先级 0 最高，选择位图中编号最小的置位。
+    int prio = (ready.mask & 0x3U) ? 0 : 2;
+    if((ready.mask & (1U << prio)) == 0)
+      prio++;
+
+    struct ready_fifo *q = &ready.q[prio];
+    struct proc *p = q->slot[q->head];
+    q->head = (q->head + 1) % NPROC;
+    if(--q->count == 0)
+      ready.mask &= ~(1U << prio);
+    release(&ready.lock);
+
+    acquire(&p->lock);
+    if(p->state != RUNNABLE)
+      panic("ready: not runnable");
+
+    p->state = RUNNING;
+    c->proc = p;
+    swtch(&c->context, &p->context);
+
+    c->proc = 0;
+    release(&p->lock);
   }
 }
+
 
 // Switch to scheduler.  Must hold only p->lock
 // and have changed proc->state. Saves and restores
@@ -499,7 +551,7 @@ yield(void)
 {
   struct proc *p = myproc();
   acquire(&p->lock);
-  p->state = RUNNABLE;
+  make_runnable(p);
   sched();
   release(&p->lock);
 }
@@ -567,7 +619,7 @@ wakeup(void *chan)
     if(p != myproc()){
       acquire(&p->lock);
       if(p->state == SLEEPING && p->chan == chan) {
-        p->state = RUNNABLE;
+        make_runnable(p);
       }
       release(&p->lock);
     }
@@ -588,7 +640,7 @@ kill(int pid)
       p->killed = 1;
       if(p->state == SLEEPING){
         // Wake process from sleep().
-        p->state = RUNNABLE;
+        make_runnable(p);
       }
       release(&p->lock);
       return 0;
