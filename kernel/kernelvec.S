@@ -145,7 +145,6 @@ timervec:
         # 新增：通知 S 模式处理响应事件。
         csrsi sip, 2
 
-        # 本阶段只统计，不向 S 模式转发。
         j .Lmachine_return
 
 .Lmachine_return:

@@ -9,10 +9,19 @@
 struct spinlock tickslock;
 uint ticks;
 
-/* start.c 中定义，由 M 模式入口递增。 */
+/* 
+ * start.c 中定义，由 M 模式入口递增。 
+ * m_irq_count[id][0]:hart id 累计发生的定时器事件数
+ * m_irq_count[id][1]:hart id 累计收到的 AMP 门铃数
+*/
 extern volatile uint64 m_irq_count[NCPU][2];
 
-/* S 模式已经处理到的计数，仅由本 hart 的 S 模式更新。 */
+/*
+ * S 模式已经处理到的计数，仅由本 hart 的 S 模式更新。 
+ * timer_seen[id] : 已处理到的定时器水位
+ * response_seen[id] : 已处理到的 AMP 水位
+ * 上面的count - seen 就是尚未处理的事件数（pending）。
+ */
 static uint64 timer_seen[NCPU];
 static uint64 response_seen[NCPU];
 

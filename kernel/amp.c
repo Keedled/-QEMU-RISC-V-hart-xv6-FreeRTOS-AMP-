@@ -44,6 +44,25 @@ ampinit(void)
 void
 amp_response_intr(void)
 {
+
+  /*
+  * 中断上下文可以 acquire 自旋锁，依赖两个条件：
+  *
+  * 1) 所有 tickslock 的持有者都在关中断状态下持锁
+  *    （acquire() 内部 push_off()）。因此本 hart 不可能出现
+  *    "持锁时被中断、中断里再抢同一把锁" 的自死锁。
+  *    这一点对 syscall 路径尤为重要 —— usertrap() 在
+  *    syscall() 前调用了 intr_on()。
+  *
+  * 2) trap 入口硬件已清 sstatus.SIE，且 devintr() 路径
+  *    全程不 intr_on()，中断不嵌套。因此本函数持锁期间
+  *    不会被再次打断。
+  *
+  * acquire/release 在这里不会误开中断：push_off() 记录到
+  * intena = 0，pop_off() 据此保持中断关闭。
+  *
+  * 前提：tickslock 临界区必须有界且绝不睡眠。
+  */
   acquire(&tickslock);
 
   unsigned int state =
@@ -69,7 +88,6 @@ amp_timeout_tick(void)
     wakeup(&amp_wait_channel);
   }
 }
-
 int
 amp_add(int a, int b)
 {
@@ -149,7 +167,10 @@ amp_add(int a, int b)
     /*
      * 等待响应中断或超时路径唤醒。
      * sleep 返回时已经重新持有 tickslock。
+     * 这里显式地主动把进程切出去了，因此不能只持有tickslock，否则缓冲区就被别的进程访问了。
+     * 同时，如果最外面的锁不是一把睡眠锁，内核在此进程进入睡眠的时候，会检查到其持有两把锁(一把是内核上的锁)而不是一把锁，因此会panic.
      */
+
     sleep(&amp_wait_channel, &tickslock);
   }
 
