@@ -19,6 +19,135 @@ struct pipe {
   int writeopen;  // write fd is still open
 };
 
+struct pipe_slab {
+  struct pipe_slab *prev, *next;
+  uint used;
+  struct pipe slots[];
+};
+
+enum { 
+    PIPE_SLOTS = (PGSIZE - sizeof(struct pipe_slab)) / sizeof(struct pipe) 
+};
+_Static_assert(PIPE_SLOTS > 1 && PIPE_SLOTS < 32, "pipe slab capacity");
+
+#define PIPE_FULL ((1U << PIPE_SLOTS) - 1)
+
+static struct {
+  struct spinlock lock;
+  struct pipe_slab *partial;
+} pipe_cache;
+
+
+static void
+pipe_slab_link(struct pipe_slab *s)
+{
+  s->prev = 0;
+  s->next = pipe_cache.partial;
+  if(s->next)
+    s->next->prev = s;
+  pipe_cache.partial = s;
+}
+
+static void
+pipe_slab_unlink(struct pipe_slab *s)
+{
+  if(s->prev)
+    s->prev->next = s->next;
+  else
+    pipe_cache.partial = s->next;
+  if(s->next)
+    s->next->prev = s->prev;
+}
+
+static struct pipe *
+pipe_slab_alloc(void)
+{
+  acquire(&pipe_cache.lock);
+  struct pipe_slab *s = pipe_cache.partial;
+  if(s == 0){
+    s = kalloc_order(0);
+    if(s == 0){
+      release(&pipe_cache.lock);
+      return 0;
+    }
+    s->used = 0;
+    pipe_slab_link(s);
+  }
+
+  uint i = 0;
+  while(s->used & (1U << i))
+    i++;
+  s->used |= 1U << i;
+  if(s->used == PIPE_FULL)
+    pipe_slab_unlink(s);
+  release(&pipe_cache.lock);
+  return &s->slots[i];
+}
+
+static void
+pipe_slab_free(struct pipe *pi)
+{
+  struct pipe_slab *s = (struct pipe_slab *)PGROUNDDOWN((uint64)pi);
+  uint64 offset = (uint64)pi - (uint64)&s->slots[0];
+  if(offset % sizeof(*pi) != 0 || offset / sizeof(*pi) >= PIPE_SLOTS)
+    panic("pipe slab: bad slot");
+  uint bit = 1U << (offset / sizeof(*pi));
+
+  acquire(&pipe_cache.lock);
+  if((s->used & bit) == 0)
+    panic("pipe slab: free slot");
+  int was_full = s->used == PIPE_FULL;
+  s->used &= ~bit;
+  if(s->used == 0){
+    pipe_slab_unlink(s);
+    release(&pipe_cache.lock);
+    kfree_order(s, 0);
+    return;
+  }
+  if(was_full)
+    pipe_slab_link(s);
+  release(&pipe_cache.lock);
+}
+
+#define PIPE_SLAB_SELFTEST  // Enable for one boot to test slot and page reuse.
+#ifdef PIPE_SLAB_SELFTEST
+static void
+pipe_slab_selftest(void)
+{
+  struct pipe *first[PIPE_SLOTS];
+  for(int i = 0; i < PIPE_SLOTS; i++){
+    first[i] = pipe_slab_alloc();
+    if(first[i] == 0 || (i > 0 && first[i] != first[0] + i))
+      panic("pipe slab test: pack");
+  }
+  struct pipe *extra = pipe_slab_alloc();
+  if(extra == 0 || PGROUNDDOWN((uint64)extra) == PGROUNDDOWN((uint64)first[0]))
+    panic("pipe slab test: grow");
+
+  pipe_slab_free(first[0]);
+  struct pipe *reused = pipe_slab_alloc();
+  if(reused != first[0])
+    panic("pipe slab test: reuse");
+  first[0] = reused;
+  for(int i = 0; i < PIPE_SLOTS; i++)
+    pipe_slab_free(first[i]);
+  pipe_slab_free(extra);
+  if(pipe_cache.partial != 0)
+    panic("pipe slab test: drain");
+  printf("pipe slab: PASS (%d objects per page)\n", PIPE_SLOTS);
+}
+#endif
+
+void
+pipeinit(void)
+{
+  initlock(&pipe_cache.lock, "pipe_cache");
+  pipe_cache.partial = 0;
+#ifdef PIPE_SLAB_SELFTEST
+  pipe_slab_selftest();
+#endif
+}
+
 int
 pipealloc(struct file **f0, struct file **f1)
 {
@@ -28,7 +157,7 @@ pipealloc(struct file **f0, struct file **f1)
   *f0 = *f1 = 0;
   if((*f0 = filealloc()) == 0 || (*f1 = filealloc()) == 0)
     goto bad;
-  if((pi = (struct pipe*)kalloc()) == 0)
+  if((pi = pipe_slab_alloc()) == 0)
     goto bad;
   pi->readopen = 1;
   pi->writeopen = 1;
@@ -47,7 +176,7 @@ pipealloc(struct file **f0, struct file **f1)
 
  bad:
   if(pi)
-    kfree((char*)pi);
+    pipe_slab_free(pi);
   if(*f0)
     fileclose(*f0);
   if(*f1)
@@ -68,7 +197,7 @@ pipeclose(struct pipe *pi, int writable)
   }
   if(pi->readopen == 0 && pi->writeopen == 0){
     release(&pi->lock);
-    kfree((char*)pi);
+    pipe_slab_free(pi);
   } else
     release(&pi->lock);
 }

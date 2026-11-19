@@ -18,8 +18,8 @@ main()
     printf("\n");   
     printf("xv6 kernel is booting\n");
     printf("\n");
-    kinit();         // physical page allocator 初始化物理内存分配器。xv6 的物理内存按页管理，一页大小是：4096 bytes kinit() 会把可用物理内存加入空闲链表。
-                     // 后面内核就可以通过：kalloc() kfree() 分配和释放物理页。它是非常基础的初始化，因为后面的页表、进程、用户内存都需要物理页。
+    kinit();         // physical page allocator 初始化伙伴(Buddy)物理内存分配器。xv6 的物理内存按页管理，一页大小是：4096 bytes。kinit() 会把可用物理内存铺成自然对齐的空闲块。
+                     // 后面内核就可以通过：kalloc_order(order) kfree_order(ptr, order) 分配和释放 2^order 个连续物理页(单页用 order 0)。它是非常基础的初始化，因为后面的页表、进程、用户内存都需要物理页。
     kvminit();       // create kernel page table kvminit() 创建 xv6 的内核页表。它会建立一些关键映射，
                      // 例如：内核代码段、内核数据段、物理内存 direct mapping、UART、VIRTIO、PLIC、TRAMPOLINE，注意：这一步只是创建页表结构，还没有真正启用分页。
     kvminithart();   // turn on paging  kvminithart() 会把内核页表写入 RISC-V 的 satp 寄存器，并刷新 TLB。从这一步开始，当前 CPU 开始使用页表进行地址翻译。
@@ -31,6 +31,7 @@ main()
     binit();         // buffer cache 
     iinit();         // inode table
     fileinit();      // file table
+    pipeinit();
     virtio_disk_init(); // emulated hard disk
   
     ampinit();       // for amp 

@@ -69,10 +69,8 @@ void            ramdiskinit(void);
 void            ramdiskintr(void);
 void            ramdiskrw(struct buf*);
 
-// kalloc.c
-void*           kalloc(void);//分配一页（4096 字节）物理内存。从空闲链表中取头结点，返回内核虚拟地址。
-void            kfree(void *);//释放一页物理内存。将页面 memset 为垃圾值（防止 use-after-free 误用），然后放回空闲链表。
-void            kinit(void);  //初始化内存分配器。扫描内核之后的所有物理内存，建立空闲链表。
+// kalloc.c —— 伙伴(Buddy)系统物理页分配器
+void            kinit(void);  //初始化伙伴系统:把内核镜像 end 之后的物理内存铺成自然对齐的空闲块,并跑分裂/合并自检。
 
 // log.c
 void            initlog(int, struct superblock*);//初始化日志系统。从超级块读取日志区域的起止位置。
@@ -85,6 +83,8 @@ int             pipealloc(struct file**, struct file**);    //创建一个管道
 void            pipeclose(struct pipe*, int);               //关闭管道的一端（读或写）。当两端都关闭后释放管道结构。
 int             piperead(struct pipe*, uint64, int);        //管道的读/写操作。管道实现了一个环形缓冲区，写者在管道满时睡眠，读者在管道空时睡眠。
 int             pipewrite(struct pipe*, uint64, int);
+void            pipeinit(void);
+
 
 // printf.c
 void            printf(char*, ...);                         //内核的 printf。支持 %d、%x、%p、%s，输出到控制台。没有浮点数支持。
@@ -234,5 +234,9 @@ void amp_timeout_tick(void);
 
 // nice
 int niceproc(int);
+// 伙伴系统页分配接口:分配/释放 2^order 个自然对齐的连续物理页(最大 order 15 = 128 MiB)。
+// 单页分配/释放直接使用 order 0:分配返回内核虚拟地址并填垃圾值;
+// 释放时填垃圾值防 use-after-free,并尝试与伙伴块逐级合并。
+// kfree_order 的 ptr/order 必须与 kalloc_order 返回值/入参完全一致,否则 panic。
 void *kalloc_order(int order);
 void kfree_order(void *ptr, int order);
