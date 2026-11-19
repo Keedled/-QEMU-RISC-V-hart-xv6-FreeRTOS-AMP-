@@ -106,3 +106,12 @@ sys_amp_add(void)
 
     return amp_add(a, b);
 }
+
+uint64
+sys_nice(void)
+{
+  int delta;
+  if(argint(0, &delta) < 0)
+    return -1;
+  return niceproc(delta);
+}

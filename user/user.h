@@ -24,6 +24,9 @@ char* sbrk(int);
 int sleep(int);
 int uptime(void);
 int amp_add(int, int);
+int nice(int);
+
+
 
 // ulib.c
 int stat(const char*, struct stat*);

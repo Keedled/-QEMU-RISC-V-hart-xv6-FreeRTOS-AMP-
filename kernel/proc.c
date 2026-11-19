@@ -288,6 +288,22 @@ make_runnable(struct proc *p)
   release(&ready.lock);
 }
 
+int
+niceproc(int delta)
+{
+  struct proc *p = myproc();
+  acquire(&p->lock);
+
+  long next = (long)p->priority + delta;
+  if(next < 0)
+    next = 0;
+  if(next >= NPRIO)
+    next = NPRIO - 1;
+
+  p->priority = (int)next;
+  release(&p->lock);
+  return (int)next;
+}
 
 // Grow or shrink user memory by n bytes.
 // Return 0 on success, -1 on failure.
@@ -330,6 +346,11 @@ fork(void)
     return -1;
   }
   np->sz = p->sz;
+
+  // 继承父进程的调度优先级（nice 值）。
+  // 此时持有 np->lock；p 是当前运行进程，其 priority 只会被
+  // 它自己的 niceproc() 修改，因此这里读取是安全的。
+  np->priority = p->priority;
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);
@@ -493,9 +514,13 @@ scheduler(void)
     }
 
     // 优先级 0 最高，选择位图中编号最小的置位。
-    int prio = (ready.mask & 0x3U) ? 0 : 2;
-    if((ready.mask & (1U << prio)) == 0)
+    int prio = 0;
+
+    while(prio < NPRIO && (ready.mask & (1U << prio)) == 0)
       prio++;
+
+    if(prio >= NPRIO)
+      panic("ready: no runnable");
 
     struct ready_fifo *q = &ready.q[prio];
     struct proc *p = q->slot[q->head];

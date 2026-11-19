@@ -22,3 +22,4 @@
 #define SYS_close  21
 
 #define SYS_amp_add 22
+#define SYS_nice 23

@@ -232,3 +232,7 @@ int amp_add(int, int);
 void amp_response_intr(void);
 void amp_timeout_tick(void);
 
+// nice
+int niceproc(int);
+void *kalloc_order(int order);
+void kfree_order(void *ptr, int order);

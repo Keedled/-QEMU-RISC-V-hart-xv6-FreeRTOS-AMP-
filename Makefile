@@ -201,6 +201,7 @@ UPROGS=\
 	$U/_xargs\
 	$U/_amp\
 	$U/_amptest\
+	$U/_nicetest\
 
 
 ifeq ($(LAB),$(filter $(LAB), pgtbl lock))
