@@ -45,6 +45,7 @@ static struct {
   //   0:非块首页,或保留页(内核镜像区)。
   // 用符号编码状态、绝对值编码阶数,释放时无需任何额外查找。
   signed char tag[NPAGES];
+  uint refs[NPAGES];  // Protected by buddy.lock.
 } buddy;
 
 static void buddy_selftest(void);
@@ -158,12 +159,29 @@ kalloc_order(int order)
     push_block(index + (1U << found), found);
   }
   buddy.tag[index] = -(order + 1);  // 负数标记:已分配,阶数 order
+  if(order == 0)buddy.refs[index] = 1;
   release(&buddy.lock);
 
   // 单页分配沿用 xv6 传统:填垃圾值,让"使用未初始化内存"的 bug 尽早暴露。
   if(order == 0)
     memset(r, 5, PGSIZE);
   return r;
+}
+
+void
+kaddref(void *pa)
+{
+  uint64 addr = (uint64)pa;
+  if((addr % PGSIZE) != 0 || addr < KERNBASE || addr >= PHYSTOP)
+    panic("kaddref: bad address");
+
+  int index = pfn(addr);
+  acquire(&buddy.lock);
+  if(index < buddy.first || buddy.tag[index] != -1 ||
+     buddy.refs[index] == 0 || buddy.refs[index] == ~0U)
+    panic("kaddref: invalid page");
+  buddy.refs[index]++;
+  release(&buddy.lock);
 }
 
 // Release the original block head with the same order used to allocate it.
@@ -183,9 +201,16 @@ kfree_order(void *pa, int order)
   acquire(&buddy.lock);
   if(buddy.tag[index] != -(order + 1))
     panic("buddy: kfree block/order");  // 抓重复释放 / 阶数不匹配 / 非块首地址
-  // 填垃圾值,抓 use-after-free。
-  if(order == 0)
+  if(order == 0){
+    if(buddy.refs[index] == 0)
+      panic("kfree_order: zero refcount");
+    
+    if(--buddy.refs[index] != 0){     //来自COW的虚假释放，引用数 != 0 说明它还在使用，因此把锁还回去就行，不需要真的还给伙伴系统。
+      release(&buddy.lock);
+      return;
+    }
     memset(pa, 1, PGSIZE);
+  }
   buddy.tag[index] = 0;
 
   // 伙伴合并:自然对齐的 2^order 块,其伙伴页索引 = index ^ (1 << order),

@@ -195,6 +195,9 @@ void            uvmfree(pagetable_t, uint64);                       //释放整�
 void            uvmunmap(pagetable_t, uint64, uint64, int);         //解除一段虚拟地址的映射。选择性释放物理页。
 void            uvmclear(pagetable_t, uint64);                      //清除某一页的 PTE 中的 user 位。用于 guard page（防止栈溢出到下面的页）。
 uint64          walkaddr(pagetable_t, uint64);                      //通过页表将用户虚拟地址翻译为物理地址。软件走页表（walk），用于 copyin/copyout。
+uint64          cowbreak(pagetable_t, uint64);
+void            kaddref(void *pa);
+
 /*
     内核 ↔ 用户空间的数据拷贝。
     copyin 从用户读，copyout 向用户写，copyinstr 读取以 \0 结尾的字符串。
