@@ -23,3 +23,4 @@
 
 #define SYS_amp_add 22
 #define SYS_nice 23
+#define SYS_setpriority 24

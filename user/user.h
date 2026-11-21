@@ -25,7 +25,7 @@ int sleep(int);
 int uptime(void);
 int amp_add(int, int);
 int nice(int);
-
+int setpriority(int, int);
 
 
 // ulib.c

@@ -202,6 +202,7 @@ UPROGS=\
 	$U/_amp\
 	$U/_amptest\
 	$U/_nicetest\
+	$U/_setprio\
 	$U/_cowtest\
 
 

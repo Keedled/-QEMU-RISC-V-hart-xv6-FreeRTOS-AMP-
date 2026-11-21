@@ -237,6 +237,7 @@ void amp_timeout_tick(void);
 
 // nice
 int niceproc(int);
+int setpriority(int, int);
 // 伙伴系统页分配接口:分配/释放 2^order 个自然对齐的连续物理页(最大 order 15 = 128 MiB)。
 // 单页分配/释放直接使用 order 0:分配返回内核虚拟地址并填垃圾值;
 // 释放时填垃圾值防 use-after-free,并尝试与伙伴块逐级合并。

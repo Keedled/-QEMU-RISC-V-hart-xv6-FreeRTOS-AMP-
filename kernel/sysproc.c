@@ -115,3 +115,12 @@ sys_nice(void)
     return -1;
   return niceproc(delta);
 }
+
+uint64
+sys_setpriority(void)
+{
+  int pid, prio;
+  if(argint(0, &pid) < 0 || argint(1, &prio) < 0)
+    return -1;
+  return setpriority(pid, prio);
+}

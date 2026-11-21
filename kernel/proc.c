@@ -266,25 +266,61 @@ userinit(void)
 
   release(&p->lock);
 }
+
+// 将 p 按 p->priority 入队到对应就绪队列尾部。
+// 调用者必须持有 ready.lock 和 p->lock（保证 priority 稳定）。
+static void
+ready_enqueue_locked(struct proc *p)
+{
+  int prio = p->priority;
+  if(prio < 0 || prio >= NPRIO)
+    panic("ready priority");
+  struct ready_fifo *q = &ready.q[prio];
+  if(q->count == NPROC)
+    panic("ready full");
+  q->slot[q->tail] = p;
+  q->tail = (q->tail + 1) % NPROC;
+  q->count++;
+  ready.mask |= 1U << prio;
+}
+
+// 从编号为 prio 的就绪队列中摘除 p，保持其余进程的 FIFO 顺序。
+// 找到并摘除返回 1；p 不在队列中返回 0（可能已被其他 hart 的
+// scheduler() 出队，此时其状态仍为 RUNNABLE）。
+// 调用者必须持有 ready.lock。
+static int
+ready_remove_locked(int prio, struct proc *p)
+{
+  struct ready_fifo *q = &ready.q[prio];
+  int idx = q->head;
+  for(int i = 0; i < q->count; i++){
+    if(q->slot[idx] == p){
+      // 将 idx 之后的元素依次前移一格，tail 回退一格。
+      int last = (q->tail + NPROC - 1) % NPROC;
+      while(idx != last){
+        int nxt = (idx + 1) % NPROC;
+        q->slot[idx] = q->slot[nxt];
+        idx = nxt;
+      }
+      q->tail = last;
+      if(--q->count == 0)
+        ready.mask &= ~(1U << prio);
+      return 1;
+    }
+    idx = (idx + 1) % NPROC;
+  }
+  return 0;
+}
+
 static void
 make_runnable(struct proc *p)
 {
   if(!holding(&p->lock) || p->state == RUNNABLE)
     panic("make_runnable");
 
-  int prio = p->priority;
-  if(prio < 0 || prio >= NPRIO)
-    panic("ready priority");
-
   acquire(&ready.lock);
-  struct ready_fifo *q = &ready.q[prio];
-  if(q->count == NPROC)
-    panic("ready full");
   p->state = RUNNABLE;
-  q->slot[q->tail] = p;
-  q->tail = (q->tail + 1) % NPROC;
-  q->count++;
-  ready.mask |= 1U << prio;
+  ready_enqueue_locked(p);
   release(&ready.lock);
 }
 
@@ -303,6 +339,49 @@ niceproc(int delta)
   p->priority = (int)next;
   release(&p->lock);
   return (int)next;
+}
+
+// 设置指定 pid 进程的绝对优先级（0 最高，NPRIO-1 最低），越界则 clamp。
+// 成功返回新优先级；pid 不存在、进程尚未创建完成或已是僵尸时返回 -1。
+// 若目标正处于 RUNNABLE，立即把它从旧优先级队列摘除并按新优先级
+// 重新入队，使修改在本轮调度即生效。
+int
+setpriority(int pid, int prio)
+{
+  struct proc *p;
+
+  if(prio < 0)
+    prio = 0;
+  if(prio >= NPRIO)
+    prio = NPRIO - 1;
+
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    if(p->pid == pid){
+      if(p->state == UNUSED || p->state == USED || p->state == ZOMBIE){
+        release(&p->lock);
+        return -1;
+      }
+      int old = p->priority;
+      p->priority = prio;
+      if(p->state == RUNNABLE && old != prio){
+        // 加锁顺序与 make_runnable() 一致：p->lock -> ready.lock。
+        // scheduler() 出队时只持 ready.lock，释放后才获取 p->lock，
+        // 不存在反向嵌套，因此不会死锁。
+        acquire(&ready.lock);
+        // 竞态：目标可能已被 scheduler() 出队但尚未拿到 p->lock
+        // （状态仍为 RUNNABLE，却已不在任何队列中）。此时摘除会
+        // 失败，只需更新 priority，它下次入队时自然按新优先级生效。
+        if(ready_remove_locked(old, p))
+          ready_enqueue_locked(p);
+        release(&ready.lock);
+      }
+      release(&p->lock);
+      return prio;
+    }
+    release(&p->lock);
+  }
+  return -1;
 }
 
 // Grow or shrink user memory by n bytes.
@@ -348,8 +427,9 @@ fork(void)
   np->sz = p->sz;
 
   // 继承父进程的调度优先级（nice 值）。
-  // 此时持有 np->lock；p 是当前运行进程，其 priority 只会被
-  // 它自己的 niceproc() 修改，因此这里读取是安全的。
+  // 此时持有 np->lock；p->priority 由 niceproc()/setpriority() 在
+  // p->lock 下修改。这里读取的是 fork 时刻的值：即使另一 hart 并发
+  // 修改 p 的优先级，继承到旧值或新值都是合法结果。
   np->priority = p->priority;
 
   // copy saved user registers.
