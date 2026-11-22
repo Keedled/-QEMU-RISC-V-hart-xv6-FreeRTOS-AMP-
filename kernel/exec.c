@@ -109,6 +109,11 @@ exec(char *path, char **argv)
   safestrcpy(p->name, last, sizeof(p->name));
     
   // Commit to the user image.
+  // 先释放旧地址空间的 mmap 区（写回脏页、关文件），
+  // 这些页在 sz 之上，不处理会随旧页表一起泄漏。
+  vma_close(p);
+  p->mmap_top = TRAPFRAME;
+
   oldpagetable = p->pagetable;
   p->pagetable = pagetable;
   p->sz = sz;

@@ -153,6 +153,9 @@ found:
     return 0;
   }
 
+  // mmap 区从 TRAPFRAME 下方开始，自顶向下分配。
+  p->mmap_top = TRAPFRAME;
+
   // Set up new context to start executing at forkret,
   // which returns to user space.
   memset(&p->context, 0, sizeof(p->context));
@@ -181,6 +184,10 @@ freeproc(struct proc *p)
   p->chan = 0;
   p->killed = 0;
   p->xstate = 0;
+  // VMA 应已在 exit()/exec() 中经由 vma_close() 清理；
+  // 这里兜底清空，防止任何遗漏路径复用到脏状态。
+  memset(p->vma, 0, sizeof(p->vma));
+  p->mmap_top = 0;
   p->state = UNUSED;
 }
 
@@ -386,6 +393,11 @@ setpriority(int pid, int prio)
 
 // Grow or shrink user memory by n bytes.
 // Return 0 on success, -1 on failure.
+//
+// 懒分配(lazy allocation)：正增长时只扩大 p->sz 边界，
+// 不立刻分配物理页。用户第一次访问新区域触发缺页异常时，
+// usertrap() -> vmfaultin() 才分配零页并建立映射。
+// 缩小方向仍立即回收（uvmdealloc 容忍未映射的洞）。
 int
 growproc(int n)
 {
@@ -394,13 +406,13 @@ growproc(int n)
 
   sz = p->sz;
   if(n > 0){
-    if((sz = uvmalloc(p->pagetable, sz, sz + n)) == 0) {
+    // 不许越过 mmap 区（vma_floor 在没有映射时为 TRAPFRAME）。
+    if((uint64)n > vma_floor(p) - sz)
       return -1;
-    }
+    p->sz = sz + n;
   } else if(n < 0){
-    sz = uvmdealloc(p->pagetable, sz, sz + n);
+    p->sz = uvmdealloc(p->pagetable, sz, sz + n);
   }
-  p->sz = sz;
   return 0;
 }
 
@@ -443,6 +455,12 @@ fork(void)
     if(p->ofile[i])
       np->ofile[i] = filedup(p->ofile[i]);
   np->cwd = idup(p->cwd);
+
+  // 继承 mmap 区：拷贝 VMA 表并共享文件引用。
+  // mmap 的物理页不复制——子进程缺页时独立填充
+  //（匿名映射得到全新零页，文件映射从文件重新读入）。
+  // 放在所有可能失败的步骤之后，失败路径无需回滚。
+  vma_copy(p, np);
 
   safestrcpy(np->name, p->name, sizeof(p->name));
 
@@ -495,6 +513,12 @@ exit(int status)
       p->ofile[fd] = 0;
     }
   }
+
+  // 释放 mmap 区：写回 MAP_SHARED 的脏页、解除映射并
+  // 释放物理页、关闭 VMA 持有的文件引用。
+  // 必须在页表被 proc_freepagetable() 回收之前完成，
+  // 否则映射区（位于 sz 之上）的页会泄漏。
+  vma_close(p);
 
   begin_op();
   iput(p->cwd);

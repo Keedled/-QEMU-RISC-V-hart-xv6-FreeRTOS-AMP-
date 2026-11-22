@@ -32,6 +32,7 @@ OBJS = \
   $K/plic.o \
   $K/virtio_disk.o\
   $K/amp.o \
+  $K/vma.o \
 
 OBJS_KCSAN = \
   $K/start.o \
@@ -204,6 +205,8 @@ UPROGS=\
 	$U/_nicetest\
 	$U/_setprio\
 	$U/_cowtest\
+	$U/_mmaptest\
+	$U/_sfrepro\
 
 
 ifeq ($(LAB),$(filter $(LAB), pgtbl lock))

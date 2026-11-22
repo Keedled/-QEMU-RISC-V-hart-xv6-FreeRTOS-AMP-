@@ -27,6 +27,16 @@ int amp_add(int, int);
 int nice(int);
 int setpriority(int, int);
 
+// mmap / munmap（懒分配：映射只在第一次访问时才真正建立）
+#define PROT_NONE     0x0
+#define PROT_READ     0x1
+#define PROT_WRITE    0x2
+#define MAP_SHARED    0x01   // 修改写回文件（munmap/exit 时）
+#define MAP_PRIVATE   0x02   // 修改只影响本进程
+#define MAP_ANONYMOUS 0x04   // 不关联文件，内容初始化为零
+void* mmap(void *addr, uint length, int prot, int flags, int fd, uint offset);
+int munmap(void *addr, uint length);
+
 
 // ulib.c
 int stat(const char*, struct stat*);

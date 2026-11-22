@@ -5,6 +5,8 @@
 #include "riscv.h"
 #include "defs.h"
 #include "fs.h"
+#include "spinlock.h"
+#include "proc.h"
 #include "../amp_shared.h"
 
 /*
@@ -188,9 +190,9 @@ uvmunmap(pagetable_t pagetable, uint64 va, uint64 npages, int do_free)
 
   for(a = va; a < va + npages*PGSIZE; a += PGSIZE){
     if((pte = walk(pagetable, a, 0)) == 0)
-      panic("uvmunmap: walk");
+      continue;             // 懒分配：该页从未被访问过，跳过
     if((*pte & PTE_V) == 0)
-      panic("uvmunmap: not mapped");
+      continue;             // 懒分配：同上
     if(PTE_FLAGS(*pte) == PTE_V)
       panic("uvmunmap: not a leaf");
     if(do_free){
@@ -321,9 +323,9 @@ uvmcopy(pagetable_t old, pagetable_t new, uint64 sz)
 
   for(i = 0; i < sz; i += PGSIZE){
     if((pte = walk(old, i, 0)) == 0)
-      panic("uvmcopy: pte should exist");
+      continue;             // 懒分配：尚未映射的页不需要复制
     if((*pte & PTE_V) == 0)
-      panic("uvmcopy: page not present");
+      continue;
     pa = PTE2PA(*pte);
     flags = PTE_FLAGS(*pte);
       if((flags & (PTE_U | PTE_W)) == (PTE_U | PTE_W))
@@ -335,6 +337,10 @@ uvmcopy(pagetable_t old, pagetable_t new, uint64 sz)
 
   for(i = 0; i < sz; i += PGSIZE){
     pte = walk(old, i, 0);
+    // 懒分配：该页可能从未映射（walk 返回 0 或 PTE 无效），
+    // 没有页表页时解引用会直接内核缺页 panic。
+    if(pte == 0 || (*pte & PTE_V) == 0)
+      continue;
     if((*pte & (PTE_U | PTE_W)) == (PTE_U | PTE_W))
       *pte = (*pte & ~PTE_W) | PTE_COW;
     }
@@ -379,6 +385,18 @@ cowbreak(pagetable_t pagetable, uint64 va)
   return (uint64)mem;
 }
 
+// 内核代替用户访问用户页时（copyin/copyout），目标页可能
+// 因为懒分配尚未映射。此时按需填页（匿名零页或 mmap 内容），
+// 然后重试。只在页表确属当前进程时才这么做——例如 exec()
+// 构建新地址空间时传入的是尚未挂到进程上的页表，不能填。
+static void
+lazy_fill(pagetable_t pagetable, uint64 va0)
+{
+  struct proc *p = myproc();
+  if(p != 0 && p->pagetable == pagetable && walkaddr(pagetable, va0) == 0)
+    vmfaultin(p, va0);
+}
+
 // Copy from kernel to user.
 // Copy len bytes from src to virtual address dstva in a given page table.
 // Return 0 on success, -1 on error.
@@ -391,6 +409,7 @@ copyout(pagetable_t pagetable, uint64 dstva, char *src, uint64 len)
     va0 = PGROUNDDOWN(dstva);
     if(va0 >= MAXVA)
       return -1;
+    lazy_fill(pagetable, va0);
     pte_t *pte = walk(pagetable, va0, 0);
     if(pte == 0 || (*pte & (PTE_V | PTE_U)) != (PTE_V | PTE_U))
       return -1;
@@ -420,8 +439,12 @@ copyin(pagetable_t pagetable, char *dst, uint64 srcva, uint64 len)
   while(len > 0){
     va0 = PGROUNDDOWN(srcva);
     pa0 = walkaddr(pagetable, va0);
-    if(pa0 == 0)
-      return -1;
+    if(pa0 == 0){
+      lazy_fill(pagetable, va0);   // 懒分配：先按需填页再重试
+      pa0 = walkaddr(pagetable, va0);
+      if(pa0 == 0)
+        return -1;
+    }
     n = PGSIZE - (srcva - va0);
     if(n > len)
       n = len;
@@ -447,8 +470,12 @@ copyinstr(pagetable_t pagetable, char *dst, uint64 srcva, uint64 max)
   while(got_null == 0 && max > 0){
     va0 = PGROUNDDOWN(srcva);
     pa0 = walkaddr(pagetable, va0);
-    if(pa0 == 0)
-      return -1;
+    if(pa0 == 0){
+      lazy_fill(pagetable, va0);   // 懒分配：先按需填页再重试
+      pa0 = walkaddr(pagetable, va0);
+      if(pa0 == 0)
+        return -1;
+    }
     n = PGSIZE - (srcva - va0);
     if(n > max)
       n = max;

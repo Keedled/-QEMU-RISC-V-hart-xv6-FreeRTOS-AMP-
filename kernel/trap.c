@@ -66,7 +66,7 @@ usertrap(void)
   // save user program counter.
   p->trapframe->epc = r_sepc();
   
-  if(r_scause() == 8){
+  if(r_scause() == 8){            // syscall call 
     // system call
 
     if(p->killed)
@@ -81,10 +81,24 @@ usertrap(void)
     intr_on();
 
     syscall();
-  } else if(r_scause() == 15){
-    if(cowbreak(p->pagetable, r_stval()) == 0)
+  } else if(r_scause() == 12 || r_scause() == 13 || r_scause() == 15){
+    // 缺页异常。stval 是引发缺页的虚拟地址。
+    //   scause 12: 取指缺页   13: 读缺页   15: 写缺页
+    // 写缺页先尝试 COW（PTE 存在但只读、带 PTE_COW），
+    // 不是 COW 再走懒分配（mmap 区或 sbrk 懒分配的堆区）。
+    uint64 va = r_stval();
+    int ok = 0;
+    if(r_scause() == 15)
+      ok = (cowbreak(p->pagetable, va) != 0);
+    if(!ok)
+      ok = (vmfaultin(p, va) == 0);
+    if(!ok){
+      printf("usertrap(): page fault scause=%d pid=%d va=%p\n",
+             (int)r_scause(), p->pid, va);
+      printf("            sepc=%p\n", r_sepc());
       p->killed = 1;
-  } else if((which_dev = devintr()) != 0){
+    }
+  } else if((which_dev = devintr()) != 0){  // 设备中断 2:时钟中断 1:其他设备中断 0:不是中断，继续往下走
     // ok
   } else {
     printf("usertrap(): unexpected scause %p pid=%d\n", r_scause(), p->pid);

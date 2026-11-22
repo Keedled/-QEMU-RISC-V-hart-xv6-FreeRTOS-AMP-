@@ -197,6 +197,15 @@ void            uvmclear(pagetable_t, uint64);                      //清除某�
 uint64          walkaddr(pagetable_t, uint64);                      //通过页表将用户虚拟地址翻译为物理地址。软件走页表（walk），用于 copyin/copyout。
 uint64          cowbreak(pagetable_t, uint64);
 void            kaddref(void *pa);
+pte_t*          walk(pagetable_t, uint64, int);       //三级页表 walk：返回 va 对应的叶子 PTE 指针（不存在时按 alloc 决定是否创建中间页表页）。
+
+// vma.c —— mmap / 懒分配
+int             vmfaultin(struct proc*, uint64);       //缺页处理：按需分配/填充一页（mmap 区或懒分配的堆区）。
+uint64          vma_alloc(struct proc*, uint64, int, int, struct file*, uint64);  //登记一个新的 mmap 区域，返回起始地址（0=失败）。
+int             vma_unmap(struct proc*, uint64, uint64);  //解除一段 mmap 映射：写回脏页、释放物理页、更新 VMA。
+void            vma_close(struct proc*);              //释放进程的全部 mmap 区（exit/exec 时调用）。
+void            vma_copy(struct proc*, struct proc*); //fork 时把 VMA 表继承给子进程。
+uint64          vma_floor(struct proc*);              //返回 mmap 区最低地址，growproc 用它防止堆越界。
 
 /*
     内核 ↔ 用户空间的数据拷贝。

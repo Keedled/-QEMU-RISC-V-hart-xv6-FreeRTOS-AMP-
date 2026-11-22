@@ -66,6 +66,54 @@ sys_dup(void)
   return fd;
 }
 
+// mmap(addr, length, prot, flags, fd, offset)
+// 懒映射：只登记 VMA，不分配物理页；第一次访问时由
+// 缺页异常按需填充。addr 参数被忽略（地址由内核选择，
+// 位于 TRAPFRAME 下方，自顶向下分配），返回映射的起始地址。
+uint64
+sys_mmap(void)
+{
+  uint64 len, offset;
+  int prot, flags, fd;
+  struct proc *p = myproc();
+  struct file *f = 0;
+
+  if(argaddr(1, &len) < 0 || argint(2, &prot) < 0 ||
+     argint(3, &flags) < 0 || argint(4, &fd) < 0)
+    return -1;
+  if(argaddr(5, &offset) < 0)
+    offset = 0;
+
+  if(len == 0)
+    return -1;
+
+  if(!(flags & MAP_ANONYMOUS)){
+    // 文件映射：fd 必须有效，且权限要匹配。
+    if(fd < 0 || fd >= NOFILE || (f = p->ofile[fd]) == 0)
+      return -1;
+    if((prot & PROT_READ) && !f->readable)
+      return -1;
+    if((prot & PROT_WRITE) && (flags & MAP_SHARED) && !f->writable)
+      return -1;
+  }
+
+  return vma_alloc(p, len, prot, flags, f, offset);
+}
+
+// munmap(addr, length)
+// 解除 [addr, addr+len) 的映射：写回 MAP_SHARED 脏页、
+// 释放已填充的物理页。与任何 VMA 都不相交时是空操作。
+uint64
+sys_munmap(void)
+{
+  uint64 addr, len;
+  struct proc *p = myproc();
+
+  if(argaddr(0, &addr) < 0 || argaddr(1, &len) < 0)
+    return -1;
+  return vma_unmap(p, addr, len);
+}
+
 uint64
 sys_read(void)
 {

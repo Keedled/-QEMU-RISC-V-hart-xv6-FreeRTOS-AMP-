@@ -344,6 +344,8 @@ sfence_vma()
 #define PTE_X (1L << 3)
 #define PTE_U (1L << 4) // 1 -> user can access
 
+#define PTE_D (1L << 7) // dirty: 硬件在该页发生过写操作
+
 #define PTE_COW (1L << 8)
 
 

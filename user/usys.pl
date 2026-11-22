@@ -39,3 +39,5 @@ entry("uptime");
 entry("amp_add");
 entry("nice");
 entry("setpriority");
+entry("mmap");
+entry("munmap");

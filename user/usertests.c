@@ -2317,8 +2317,10 @@ sbrkfail(char *s)
     exit(1);
   }
   wait(&xstatus);
-  if(xstatus != -1 && xstatus != 2)
+  if(xstatus != -1 && xstatus != 2){
+    printf("%s: bad child xstatus %d\n", s, xstatus);
     exit(1);
+  }
 }
 
   
@@ -2789,8 +2791,8 @@ run(void f(char *), char *s) {
     exit(0);
   } else {
     wait(&xstatus);
-    if(xstatus != 0) 
-      printf("FAILED\n");
+    if(xstatus != 0)
+      printf("FAILED (xstatus=%d)\n", xstatus);
     else
       printf("OK\n");
     return xstatus == 0;

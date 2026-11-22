@@ -82,6 +82,32 @@ struct trapframe {
 
 enum procstate { UNUSED, USED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };
 
+// mmap / 懒分配 相关常量（与 user/user.h 中保持一致）
+#define PROT_NONE     0x0
+#define PROT_READ     0x1
+#define PROT_WRITE    0x2
+
+#define MAP_SHARED    0x01   // 修改写回文件（munmap/exit 时）
+#define MAP_PRIVATE   0x02   // 修改只影响本进程
+#define MAP_ANONYMOUS 0x04   // 不关联文件，内容初始化为零
+
+// 每个进程最多同时持有的 mmap 区域数
+#define NVMA 16
+
+// 虚拟内存区域（VMA）：记录一段 mmap 映射的元数据。
+// mmap 时不分配物理页，只登记 VMA；第一次访问该区域时
+// 触发缺页异常，由 vmfaultin() 按 VMA 的信息按需建立映射。
+struct vmarea {
+  int valid;         // 该槽位是否被占用
+  uint64 addr;       // 起始虚拟地址（页对齐）
+  uint64 len;        // 长度（字节，已按页向上取整）
+  int prot;          // PROT_READ / PROT_WRITE
+  int flags;         // MAP_SHARED / MAP_PRIVATE / MAP_ANONYMOUS
+  struct file *f;    // 后备文件；匿名映射时为 0
+  uint64 offset;     // 映射内容在文件中的起始偏移
+};
+
+
 // Per-process state
 /*
   每个进程有自己的锁，粒度是 per-process。
@@ -112,6 +138,12 @@ struct proc {
   struct inode *cwd;           // Current directory 指向进程当前工作目录的 inode。chdir() 修改它，路径解析时如果路径是相对路径就从 cwd 开始查找。
   char name[16];               // Process name (debugging) 进程名，最多 15 个字符（加 \0）。
 
+  // mmap 区域（懒分配）：见 struct vmarea。
+  // 映射区位于 TRAPFRAME 下方，自顶向下分配；
+  // p->sz 以下的堆区同样支持懒分配（sbrk 只增大 sz，缺页时才分配物理页）。
+  struct vmarea vma[NVMA];
+  uint64 mmap_top;             // 下一次 mmap 的起始地址（自顶向下递减）
+
   int priority;
-  
+
 };

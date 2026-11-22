@@ -108,6 +108,8 @@ extern uint64 sys_uptime(void);
 extern uint64 sys_amp_add(void);
 extern uint64 sys_nice(void);
 extern uint64 sys_setpriority(void);
+extern uint64 sys_mmap(void);
+extern uint64 sys_munmap(void);
 
 
 static uint64 (*syscalls[])(void) = {
@@ -136,6 +138,9 @@ static uint64 (*syscalls[])(void) = {
 [SYS_amp_add] sys_amp_add,
 [SYS_nice]    sys_nice,
 [SYS_setpriority] sys_setpriority,
+
+[SYS_mmap]    sys_mmap,
+[SYS_munmap]  sys_munmap,
 
 };
 
