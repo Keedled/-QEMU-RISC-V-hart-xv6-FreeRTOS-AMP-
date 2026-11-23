@@ -38,11 +38,6 @@ int amp_client_call(struct amp_client *client, uint32_t opcode, uint32_t arg0,
         client->shared->state != AMP_SLOT_IDLE || timeout == 0)
         return -1;
     shared = client->shared;
-    if (!shared ||
-        shared->magic != AMP_SHARED_MAGIC ||
-        shared->version != AMP_SHARED_VERSION ||
-        shared->state != AMP_SLOT_IDLE || timeout == 0)
-        return -1;
 
     sequence = ++client->next_sequence;
     shared->sequence = sequence;
